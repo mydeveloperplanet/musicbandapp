@@ -20,9 +20,7 @@
 
 Source: [diagrams/context-diagram.puml](diagrams/context-diagram.puml)
 
-| Actor | Description | Interface |
-|---|---|---|
-| <Actor name> | <description> | [IF-01](03-requirements/3.03-external-interfaces.md#332-if-01--<interface-name-anchor>) |
+The actors are described in [3.2 Actors](03-requirements/3.02-capabilities/README.md#actors).
 
 ## 1.3 Document overview
 

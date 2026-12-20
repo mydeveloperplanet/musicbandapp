@@ -4,12 +4,12 @@ General rule for clause 3: specify the characteristics of the software item that
 **conditions for its acceptance**; defer to design what the acquirer leaves to the developer.
 Each requirement: project-unique ID, objectively testable, annotated with qualification
 method(s) (clause 4) and traceability (clause 5). Empty subclauses shall say so. A requirement
-fitting several subclauses is stated once and referenced. Conventions needed to understand the
-requirements are presented or referenced (→ `3.00-conventions.md`).
+fitting several subclauses is stated once and referenced. The skill's writing conventions
+(`conventions.md`) are **not** part of the SRS; no conventions file or section is written.
 
 ## 1 Scope → `01-scope.md`
 - **1.1 Identification** – system/software identification: number(s), title(s), abbreviation(s), version, release.
-- **1.2 System overview** – only a short description of the system and its purpose (2–4 sentences), plus a "System context" subsection with the C4 context diagram (PlantUML source rendered to SVG; system and actors only; every actor–system relation labelled with its `IF-<nn>`, see SKILL.md "Diagrams") and an actor table (actor, description, interface). No other background topics.
+- **1.2 System overview** – only a short description of the system and its purpose (2–4 sentences), plus a "System context" subsection with the C4 context diagram (PlantUML source rendered to SVG; system and actors only; every actor–system relation labelled with its `IF-<nn>`, see SKILL.md "Diagrams") and a reference to the actor table in 3.2. No actor table and no other background topics.
 - **1.3 Document overview** – purpose and contents of this SRS; security/privacy considerations for its use.
 
 ## 2 Referenced documents → `02-referenced-documents.md`
@@ -17,7 +17,7 @@ Number, title, revision, date and source of all referenced documents (include th
 
 ## 3 Requirements → `03-requirements/`
 - **3.1 Required states and modes** – identify and define each state/mode (idle, ready, active, degraded, emergency, backup, training…) if requirements differ per state/mode; otherwise state none are required. If present, correlate requirements to states/modes (table).
-- **3.2 Capability requirements** – one subclause (here: one file) per capability = use case. Specify required behaviour incl. response times, throughput, timing, sequencing, accuracy, capacities, priorities, continuous operation, allowable deviations; behaviour under unexpected, unallowed or out-of-bounds conditions; error handling; continuity of operations in emergencies. For inputs/outputs consider the topics in `interface-checklist.md`. Each use case contains ID, name, goal, primary/secondary actors, trigger, preconditions, one or more numbered main success scenarios, one or more alternative scenarios (each stating where it branches and whether it rejoins or fails), error and out-of-bounds handling, success postconditions and failed postconditions. Requirements are derived from the scenarios.
+- **3.2 Capability requirements** – starts with three **unnumbered** overview sections before the first subclause: *Use Case Model* (PlantUML use case diagram: actors, system boundary, all active use cases), *Actors* (table: actor, description, interface `IF-<nn>`) and *Services* (list of use case names, linked to their files, each with a short description). Then one subclause (here: one file) per capability = use case. Specify required behaviour incl. response times, throughput, timing, sequencing, accuracy, capacities, priorities, continuous operation, allowable deviations; behaviour under unexpected, unallowed or out-of-bounds conditions; error handling; continuity of operations in emergencies. For inputs/outputs consider the topics in `interface-checklist.md`. Each use case contains ID, name, goal, primary/secondary actors, trigger, preconditions, one or more numbered main success scenarios, one or more alternative scenarios (each stating where it branches and whether it rejoins or fails), error and out-of-bounds handling, success postconditions and failed postconditions. Requirements are derived from the scenarios.
 - **3.3 External interface requirements** – 3.3.1 interface identification and diagram(s) (project-unique ID, interfacing entities, which side is fixed vs. being developed); 3.3.x per interface the requirements on the software item (checklist a–g). May reference an IRS.
 - **3.4 Internal interface requirements** – requirements on interfaces inside the software item, or state they are left to design.
 - **3.5 Internal data requirements** – requirements on internal data, databases, data files, or state they are left to design (checklist c, d).

@@ -11,10 +11,14 @@ Produce and maintain an SRS following J-STD-016-1995, Annex F.2.4. The SRS is wr
 Supporting files (read them when indicated):
 
 - `references/structure.md` – the F.2.4 outline and what each (sub)clause shall contain
+- `references/conventions.md` – writing conventions for requirements and use cases (used by the
+  skill; **never** written into the SRS)
 - `references/id-conventions.md` – requirement IDs, use case numbering, sort order, ID stability
 - `references/interface-checklist.md` – topics for interfaces and data (F.2.4 3.3.x a–g)
 - `references/quality-checklist.md` – Annex L evaluation criteria for the self-check
-- `templates/` – one template per output file (`templates/context-diagram.puml` for the diagram)
+- `templates/` – one template per output file (`templates/context-diagram.puml` and
+  `templates/use-case-model.puml` for the diagrams, `templates/requirement-block.md` for the
+  requirement block format)
 - `scripts/render-diagrams.sh` – renders all `docs/srs/diagrams/*.puml` to SVG with the bundled
   `scripts/plantuml.jar` (needs only Java, no internet)
 
@@ -46,10 +50,9 @@ README.md                            identification, status, version, change his
 01-scope.md                          1.1 Identification, 1.2 System overview, 1.3 Document overview
 02-referenced-documents.md
 03-requirements/
-  3.00-conventions.md                general conventions of clause 3 (ID scheme, "shall", annotations)
   3.01-states-and-modes.md
   3.02-capabilities/
-    README.md                        capability overview, use cases in sort order
+    README.md                        3.2 intro + unnumbered sections: Use Case Model, Actors, Services
     <sort>-UC<nn>-<kebab-name>.md    one file per use case (3.2.x)
   3.03-external-interfaces.md
   3.04-internal-interfaces.md
@@ -73,13 +76,35 @@ README.md                            identification, status, version, change his
 diagrams/
   context-diagram.puml               C4 system context diagram source
   context-diagram.svg                rendered diagram, embedded in 01-scope.md
+  use-case-model.puml                PlantUML use case diagram source
+  use-case-model.svg                 rendered diagram, embedded in 3.02-capabilities/README.md
 ```
+
+The SRS contains **no conventions file or section**. The writing conventions in
+`references/conventions.md` are applied by the skill but never copied into the SRS.
 
 ## System overview (1.2)
 
 §1.2 contains **only**: a short description of the system and its purpose (2–4 sentences) and
-the subsection "System context" with the context diagram and the actor table. Users,
+the subsection "System context" with the context diagram and a reference to the actor table in
+3.2 (Actors). Users,
 organizations, history, operating sites and other background information are **not** written.
+
+## Capability overview (3.2)
+
+J-STD-016 paragraph numbering is never changed. The use case model, actors and services are
+placed in the introduction of 3.2 (`3.02-capabilities/README.md`) as **unnumbered** sections
+before the first use case (3.2.1), so use case subclause numbers are not shifted:
+
+- **Use Case Model** – the rendered use case diagram (`diagrams/use-case-model.svg`) with a link
+  to its source.
+- **Actors** – table: actor, description, interface (link to the `IF-<nn>` subclause in 3.3).
+  This is the only actor table in the SRS.
+- **Services** – a list of all active use cases in sort order: name (linked to its file) and a
+  short description (1–2 sentences) of what the actor achieves.
+
+If no use cases are specified yet, the diagram shows only the actors and the system boundary,
+and Services states that no use cases are specified yet.
 
 ## Diagrams
 
@@ -105,8 +130,13 @@ organizations, history, operating sites and other background information are **n
 - **Every `Rel` between an actor and the system is an interface** with a unique identifier
   `IF-<nn>`. Each IF is
   listed in 3.3.1 and specified in its own 3.3.x subclause titled `IF-<nn> — <name>`.
-- Below the diagram, add an actor table (actor, description, interface), where the interface
-  column links to the IF subclause in `03-requirements/3.03-external-interfaces.md`.
+- Below the diagram, reference the actor table in 3.2 (Actors); its interface column links to
+  the IF subclause in `03-requirements/3.03-external-interfaces.md`.
+- The **use case model diagram** is a PlantUML use case diagram based on
+  `templates/use-case-model.puml`: actors (same names as in the context diagram), a
+  `rectangle` system boundary named after the system, and every active use case labelled
+  `UC<nn> <Name>`, with actor–use case associations only. No descriptions, no notes, no legend.
+  Update and re-render it whenever an actor or use case is added, renamed or deleted.
 - Other diagrams (e.g. 3.3.1 interface diagram) follow the same `.puml` → `.svg` rule.
 
 ## Draft scope
@@ -123,7 +153,8 @@ If the scope is unclear, ask before writing.
    In create mode, if the input does not answer them, first ask the user about: users and
    roles, authentication, client platform (web/mobile), number of users, hosting, offline use,
    mandated technology stack, and the desired draft scope (see "Draft scope").
-2. **Read** `references/structure.md` and `references/id-conventions.md`.
+2. **Read** `references/structure.md`, `references/conventions.md` and
+   `references/id-conventions.md`.
 3. **Update mode only:** read the whole existing SRS. Determine status (`Draft`/`Baselined`),
    version, the highest number per ID prefix (including deleted IDs), the highest UC number,
    and existing sort prefixes. Ask the user which input is new or changed if this is not
@@ -138,7 +169,7 @@ If the scope is unclear, ask before writing.
    alternative/error flow states where it branches from (`S1 step 3`) and how it ends
    (`rejoins S1 at step 5` or `use case fails`). Use case requirements are **derived from the
    scenarios**. Rules for every requirement (all clauses 3.1–3.17):
-   - written as a block (see `templates/3.00-conventions.md`) with: unique ID per
+   - written as a block (see `templates/requirement-block.md` and `references/conventions.md`) with: unique ID per
      `references/id-conventions.md`, short descriptive title, description, one or more
      rationales, test method(s) in full words (Demonstration, Test, Analysis, Inspection,
      Special), and a higher-level reference — **only** if a customer high-level requirements
@@ -159,12 +190,14 @@ If the scope is unclear, ask before writing.
    both directions if an HLR document exists; otherwise it states "Not applicable — no
    higher-level requirements document exists." Every input statement is either covered by a
    use case/requirement or listed as rejected/deferred with a reason in `06-notes.md`.
-8. **Update `README.md`:** version (draft: `0.x`; baselined: bump minor per update), change
+8. **Update the 3.2 overview:** Use Case Model diagram, Actors table and Services list match the
+   use case files and the context diagram.
+9. **Update `README.md`:** version (draft: `0.x`; baselined: bump minor per update), change
    history entry (date, version, summary, added/changed/deleted IDs), TOC and use case index in
    sort order.
-9. **Self-check** with `references/quality-checklist.md`; fix problems, list remaining ones as
+10. **Self-check** with `references/quality-checklist.md`; fix problems, list remaining ones as
    open issues.
-10. **Report** to the user: files created/changed, IDs added/changed/deleted, open issues and
+11. **Report** to the user: files created/changed, IDs added/changed/deleted, open issues and
    questions.
 
 ## Status transitions

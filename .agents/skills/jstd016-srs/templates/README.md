@@ -13,7 +13,6 @@
 1. [Scope](01-scope.md)
 2. [Referenced documents](02-referenced-documents.md)
 3. Requirements
-   - [3.0 Conventions](03-requirements/3.00-conventions.md)
    - [3.1 Required states and modes](03-requirements/3.01-states-and-modes.md)
    - [3.2 Capability requirements](03-requirements/3.02-capabilities/README.md)
    - [3.3 External interface requirements](03-requirements/3.03-external-interfaces.md)

@@ -22,8 +22,12 @@ Additional checks:
 - Use case requirements are derived from and consistent with the scenarios.
 - IDs comply with `id-conventions.md`; in `Baselined` state no ID was renumbered or reused.
 - `04` lists every requirement exactly once; `05` does too if an HLR exists (otherwise it states "Not applicable"); deleted IDs marked.
-- §1.2 contains only a short description and the system context (diagram + actor table).
+- §1.2 contains only a short description and the system context (diagram + reference to 3.2 Actors); no actor table.
+- The SRS contains no conventions file or section (no `3.00-conventions.md`).
+- The 3.2 overview has the unnumbered sections Use Case Model, Actors and Services, before 3.2.1.
+- Every actor appears in the context diagram, the use case model diagram and the Actors table, and vice versa.
+- Every active use case appears in the use case model diagram and in Services, and vice versa; the README use case index matches.
 - The context diagram has no legend, no element descriptions, and `Rel` labels contain only the IF ID.
-- Every actor–system `Rel` in the context diagram has an `IF-<nn>` ID; every IF appears in the actor table, in 3.3.1 and as its own 3.3.x subclause, and vice versa.
+- Every actor–system `Rel` in the context diagram has an `IF-<nn>` ID; every IF appears in the 3.2 Actors table, in 3.3.1 and as its own 3.3.x subclause, and vice versa.
 - No PlantUML is inlined in markdown; every `diagrams/*.puml` has a rendered, up-to-date `.svg`, and markdown embeds the `.svg`.
 - `README.md` version, status, change history and indexes are up to date.
