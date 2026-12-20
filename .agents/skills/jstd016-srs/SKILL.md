@@ -23,10 +23,16 @@ Accept any combination of:
 1. Customer interview notes
 2. High-level customer requirements (if they exist)
 3. Grill-me answer markdowns
+4. User stories (e.g. `docs/stories/*.md`), including their refinements, acceptance criteria and
+   "Software design" sections
+5. Answers the user gives in the conversation
 
 Look for them in `docs/` (and any path the user gives). If none are found, ask for their paths.
+Design information in user stories (technology stack, libraries, tools) goes to 3.12 as
+constraints; storage details (tables, columns) are design and are omitted.
 Never invent requirements: anything unclear, contradictory or missing becomes an **open issue**
-in `06-notes.md` and, if useful, a question to the user. Interview notes and grill-me answers are working input only: they are **never**
+in `06-notes.md` and, if useful, a question to the user. Interview notes, grill-me answers, user
+stories and conversation answers are working input only: they are **never**
 listed in `02-referenced-documents.md` and never referenced anywhere in the SRS. Only a customer
 high-level requirements document (HLR), if it exists, is recorded in `02` with a source ID
 (e.g. `HLR-01`) and used for traceability.
@@ -62,11 +68,38 @@ README.md                            identification, status, version, change his
 04-qualification-provisions.md       requirement → test method matrix
 05-requirements-traceability.md      HLR ↔ requirement, both directions (if HLR exists)
 06-notes.md                          glossary, acronyms, assumptions, open issues
+diagrams/
+  context-diagram.puml               C4 system context diagram (also embedded in 01-scope.md)
 ```
+
+## Diagrams
+
+- All diagrams are **PlantUML**; never use Mermaid.
+- The system context diagram is a **C4 context diagram** (`!include <C4/C4_Context>`, the
+  stdlib include, so no internet access is needed). It is placed in `01-scope.md` §1.2 under
+  "System context", embedded inline, and stored as source in `diagrams/context-diagram.puml`.
+  Keep both copies identical.
+- The context diagram contains **only the system and its actors** (`Person` and, if any,
+  external systems the users or the software interact with as actors) plus `Rel` arrows and
+  `SHOW_LEGEND()`. Databases, servers, frameworks and other implementation or infrastructure
+  elements (e.g. PostgreSQL) are **not** actors and never appear in it; they belong in 3.10/3.12.
+- Below the diagram, add an actor table (actor, description).
+- Other diagrams (e.g. 3.3.1 interface diagram) are also PlantUML and stored in `diagrams/`.
+
+## Draft scope
+
+The user may ask for a partial draft (e.g. "only the context diagram and general information").
+Then: fill clause 1, 2, 6 and the general (non-functional) clauses from the available input; in
+`3.02-capabilities/README.md` state that no use cases are specified yet and list the candidate
+use cases as an open issue; do not create use case files. All clause files are still created.
+If the scope is unclear, ask before writing.
 
 ## Workflow
 
 1. **Detect mode.** If `docs/srs/README.md` exists → *update mode*, else *create mode*.
+   In create mode, if the input does not answer them, first ask the user about: users and
+   roles, authentication, client platform (web/mobile), number of users, hosting, offline use,
+   mandated technology stack, and the desired draft scope (see "Draft scope").
 2. **Read** `references/structure.md` and `references/id-conventions.md`.
 3. **Update mode only:** read the whole existing SRS. Determine status (`Draft`/`Baselined`),
    version, the highest number per ID prefix (including deleted IDs), the highest UC number,
@@ -86,8 +119,8 @@ README.md                            identification, status, version, change his
      `references/id-conventions.md`, short descriptive title, description, one or more
      rationales, test method(s) in full words (Demonstration, Test, Analysis, Inspection,
      Special), and a higher-level reference — **only** if a customer high-level requirements
-     document (HLR) exists; otherwise omit that field entirely. Interview notes and grill-me
-     answers are never higher-level references.
+     document (HLR) exists; otherwise omit that field entirely. Interview notes, grill-me
+     answers and user stories are never higher-level references.
    - the description is one testable statement using **"shall"**; quantify (response times,
      capacities, ranges)
    - use cases also cover alternative flows, error handling and out-of-bounds input

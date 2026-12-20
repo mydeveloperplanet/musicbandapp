@@ -9,7 +9,7 @@ requirements are presented or referenced (→ `3.00-conventions.md`).
 
 ## 1 Scope → `01-scope.md`
 - **1.1 Identification** – system/software identification: number(s), title(s), abbreviation(s), version, release.
-- **1.2 System overview** – purpose; general nature of system and software; history of development, operation, maintenance; project sponsor, acquirer, user, developer, maintenance organizations; current and planned operating sites; other relevant documents.
+- **1.2 System overview** – purpose; general nature of system and software; history of development, operation, maintenance; project sponsor, acquirer, user, developer, maintenance organizations; current and planned operating sites; other relevant documents. Includes a "System context" subsection with the PlantUML C4 context diagram (system and actors only, see SKILL.md "Diagrams") and an actor table.
 - **1.3 Document overview** – purpose and contents of this SRS; security/privacy considerations for its use.
 
 ## 2 Referenced documents → `02-referenced-documents.md`
