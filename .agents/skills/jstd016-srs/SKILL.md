@@ -14,7 +14,9 @@ Supporting files (read them when indicated):
 - `references/id-conventions.md` – requirement IDs, use case numbering, sort order, ID stability
 - `references/interface-checklist.md` – topics for interfaces and data (F.2.4 3.3.x a–g)
 - `references/quality-checklist.md` – Annex L evaluation criteria for the self-check
-- `templates/` – one template per output file
+- `templates/` – one template per output file (`templates/context-diagram.puml` for the diagram)
+- `scripts/render-diagrams.sh` – renders all `docs/srs/diagrams/*.puml` to SVG with the bundled
+  `scripts/plantuml.jar` (needs only Java, no internet)
 
 ## Inputs
 
@@ -69,22 +71,43 @@ README.md                            identification, status, version, change his
 05-requirements-traceability.md      HLR ↔ requirement, both directions (if HLR exists)
 06-notes.md                          glossary, acronyms, assumptions, open issues
 diagrams/
-  context-diagram.puml               C4 system context diagram (also embedded in 01-scope.md)
+  context-diagram.puml               C4 system context diagram source
+  context-diagram.svg                rendered diagram, embedded in 01-scope.md
 ```
+
+## System overview (1.2)
+
+§1.2 contains **only**: a short description of the system and its purpose (2–4 sentences) and
+the subsection "System context" with the context diagram and the actor table. Users,
+organizations, history, operating sites and other background information are **not** written.
 
 ## Diagrams
 
 - All diagrams are **PlantUML**; never use Mermaid.
+- PlantUML sources (`.puml`) are stored **only** in `docs/srs/diagrams/`; never inline them in
+  markdown. Each source is rendered to an `.svg` with the same base name in the same directory:
+  `bash <skill-dir>/scripts/render-diagrams.sh docs/srs/diagrams`.
+- Markdown embeds the **SVG** with a relative image link and links the source below it:
+  `![System context diagram](diagrams/context-diagram.svg)` +
+  `Source: [diagrams/context-diagram.puml](diagrams/context-diagram.puml)`.
+- After every diagram change, re-render, and verify that every `.puml` has an up-to-date `.svg`
+  and that the render produced no errors.
 - The system context diagram is a **C4 context diagram** (`!include <C4/C4_Context>`, the
-  stdlib include, so no internet access is needed). It is placed in `01-scope.md` §1.2 under
-  "System context", embedded inline, and stored as source in `diagrams/context-diagram.puml`.
-  Keep both copies identical.
+  stdlib include, so no internet access is needed), based on `templates/context-diagram.puml`
+  and shown in `01-scope.md` §1.2 under "System context".
 - The context diagram contains **only the system and its actors** (`Person` and, if any,
-  external systems the users or the software interact with as actors) plus `Rel` arrows and
-  `SHOW_LEGEND()`. Databases, servers, frameworks and other implementation or infrastructure
+  external systems the users or the software interact with as actors) plus `Rel` arrows; no legend
+  (never use `SHOW_LEGEND()`). Databases, servers, frameworks and other implementation or infrastructure
   elements (e.g. PostgreSQL) are **not** actors and never appear in it; they belong in 3.10/3.12.
-- Below the diagram, add an actor table (actor, description).
-- Other diagrams (e.g. 3.3.1 interface diagram) are also PlantUML and stored in `diagrams/`.
+- **Keep the diagram simple:** elements have only a name — no descriptions (`Person(id, "Name")`,
+  `System(id, "Name")`), and every `Rel` is labelled with only its interface ID (`Rel(a, b, "IF-01")`),
+  no description or technology. Descriptions belong in the actor table and in 3.3.
+- **Every `Rel` between an actor and the system is an interface** with a unique identifier
+  `IF-<nn>`. Each IF is
+  listed in 3.3.1 and specified in its own 3.3.x subclause titled `IF-<nn> — <name>`.
+- Below the diagram, add an actor table (actor, description, interface), where the interface
+  column links to the IF subclause in `03-requirements/3.03-external-interfaces.md`.
+- Other diagrams (e.g. 3.3.1 interface diagram) follow the same `.puml` → `.svg` rule.
 
 ## Draft scope
 
@@ -129,17 +152,19 @@ If the scope is unclear, ask before writing.
    - a requirement fitting several subclauses is stated once and referenced elsewhere
    - interface characteristics of external entities are written as assumptions or
      "When <entity> does X, the software shall …", never as requirements on that entity
-6. **Regenerate matrices:** `04-qualification-provisions.md` must list every requirement
+6. **Render diagrams:** run `scripts/render-diagrams.sh` whenever a `.puml` was created or
+   changed; fix any PlantUML error.
+7. **Regenerate matrices:** `04-qualification-provisions.md` must list every requirement
    (deleted ones marked). `05-requirements-traceability.md` traces requirements ↔ HLR items in
    both directions if an HLR document exists; otherwise it states "Not applicable — no
    higher-level requirements document exists." Every input statement is either covered by a
    use case/requirement or listed as rejected/deferred with a reason in `06-notes.md`.
-7. **Update `README.md`:** version (draft: `0.x`; baselined: bump minor per update), change
+8. **Update `README.md`:** version (draft: `0.x`; baselined: bump minor per update), change
    history entry (date, version, summary, added/changed/deleted IDs), TOC and use case index in
    sort order.
-8. **Self-check** with `references/quality-checklist.md`; fix problems, list remaining ones as
+9. **Self-check** with `references/quality-checklist.md`; fix problems, list remaining ones as
    open issues.
-9. **Report** to the user: files created/changed, IDs added/changed/deleted, open issues and
+10. **Report** to the user: files created/changed, IDs added/changed/deleted, open issues and
    questions.
 
 ## Status transitions

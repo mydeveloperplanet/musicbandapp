@@ -22,4 +22,8 @@ Additional checks:
 - Use case requirements are derived from and consistent with the scenarios.
 - IDs comply with `id-conventions.md`; in `Baselined` state no ID was renumbered or reused.
 - `04` lists every requirement exactly once; `05` does too if an HLR exists (otherwise it states "Not applicable"); deleted IDs marked.
+- §1.2 contains only a short description and the system context (diagram + actor table).
+- The context diagram has no legend, no element descriptions, and `Rel` labels contain only the IF ID.
+- Every actor–system `Rel` in the context diagram has an `IF-<nn>` ID; every IF appears in the actor table, in 3.3.1 and as its own 3.3.x subclause, and vice versa.
+- No PlantUML is inlined in markdown; every `diagrams/*.puml` has a rendered, up-to-date `.svg`, and markdown embeds the `.svg`.
 - `README.md` version, status, change history and indexes are up to date.

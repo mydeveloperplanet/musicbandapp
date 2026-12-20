@@ -26,8 +26,14 @@ Format: `SRS.<PREFIX>_<NNN>` — three-digit, zero-padded, sequential per prefix
 
 3.18 (precedence and criticality) references existing IDs and defines no new ones.
 
-Interfaces in 3.3 additionally get an interface identifier `IF-<nn>` (e.g. `IF-01`), used as
-subclause title (3.3.2, 3.3.3, …). Requirements inside remain `SRS.EI_NNN`.
+## Interface IDs
+
+Every interface between an actor and the system gets an interface identifier `IF-<nn>`
+(e.g. `IF-01`), two digits, sequential, never reused once baselined. It is assigned in the
+context diagram (each actor–system `Rel` is labelled with only its ID), shown in the actor table of
+1.2, listed in 3.3.1 and used as subclause title in 3.3 (3.3.2, 3.3.3, …). Interfaces with
+other external entities (not in the context diagram) continue the same sequence.
+Requirements inside an interface subclause remain `SRS.EI_NNN`.
 
 ## Use case numbering
 

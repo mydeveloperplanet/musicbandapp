@@ -6,33 +6,23 @@
 
 ## 1.2 System overview
 
-<Purpose of the system and software; general nature; history of development, operation and maintenance; project sponsor, acquirer, user, developer and maintenance organizations; current and planned operating sites; other relevant documents.>
+<!-- Only a short description (2–4 sentences): what the system is and what it is for. No other topics. -->
+
+<Short description of the system and its purpose.>
 
 ### System context
 
-The context diagram shows the system and its actors only. Source: [diagrams/context-diagram.puml](diagrams/context-diagram.puml).
+<!-- Only the system and actors. No databases, servers or frameworks.
+     Names only, no descriptions; every Rel is labelled with only its interface ID (IF-nn), specified in 3.3.
+     Source: diagrams/context-diagram.puml, rendered to diagrams/context-diagram.svg. -->
 
-<!-- Only the system and actors. No databases, servers or frameworks. Keep identical to diagrams/context-diagram.puml. -->
+![System context diagram](diagrams/context-diagram.svg)
 
-```plantuml
-@startuml context-diagram
-!include <C4/C4_Context>
+Source: [diagrams/context-diagram.puml](diagrams/context-diagram.puml)
 
-title System Context diagram – <System name>
-
-Person(<actorId>, "<Actor name>", "<Actor description>")
-
-System(<systemId>, "<System name>", "<System description>")
-
-Rel(<actorId>, <systemId>, "<Uses for …>", "<Channel, e.g. Web browser>")
-
-SHOW_LEGEND()
-@enduml
-```
-
-| Actor | Description |
-|---|---|
-| <Actor name> | <description> |
+| Actor | Description | Interface |
+|---|---|---|
+| <Actor name> | <description> | [IF-01](03-requirements/3.03-external-interfaces.md#332-if-01--<interface-name-anchor>) |
 
 ## 1.3 Document overview
 
