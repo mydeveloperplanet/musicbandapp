@@ -1,0 +1,25 @@
+# Self-check (J-STD-016 Annex L, item 9 "Software item requirements")
+
+Run after every create/update. Fix what you can; record the rest as open issues in `06-notes.md`.
+
+| # | Criterion (Annex L) | Check |
+|---|---|---|
+| a | Contains all applicable information in F.2.4 | Every file of the layout exists; every subclause has content or an explicit "no requirements"/"Not applicable" statement. |
+| b | Meets SOW, if applicable | Customer constraints from the input are reflected (3.12, 3.16). |
+| d | Understandable | Readable by customer and developers; terms defined in `06-notes.md`; no unexplained acronyms. |
+| e | Internally consistent | No contradictions; one term = one meaning; one concept = one name; no duplicate requirements. |
+| g | Covers allocated requirements | Every input statement is covered by ≥1 use case/requirement or listed as rejected/deferred with reason in `06-notes.md`. If an HLR document exists, every HLR item traces to ≥1 requirement in `05`. |
+| h | Feasible | No requirement violates known principles or is impossible to implement. |
+| i | Testable | Every requirement has an objective, feasible test; no vague words ("fast", "user-friendly", "etc.", "as appropriate") without a quantification. |
+
+Additional checks:
+
+- Every requirement uses "shall" and has a unique ID, a short title, a description, at least one rationale and a test method in full words (Demonstration/Test/Analysis/Inspection/Special).
+- The higher-level reference is present on every requirement if an HLR document exists, and absent on all requirements if not; it refers only to HLR items.
+- No design decisions stated as requirements (unless mandated by the customer → 3.12).
+- Every use case has ID, name, goal, primary/secondary actors, trigger, preconditions, ≥1 main success scenario, ≥1 alternative scenario, error and out-of-bounds handling, success postconditions and failed postconditions.
+- Scenario steps are numbered; every alternative and error flow states "Branches from" and "Ends" (rejoins at step n / use case fails).
+- Use case requirements are derived from and consistent with the scenarios.
+- IDs comply with `id-conventions.md`; in `Baselined` state no ID was renumbered or reused.
+- `04` lists every requirement exactly once; `05` does too if an HLR exists (otherwise it states "Not applicable"); deleted IDs marked.
+- `README.md` version, status, change history and indexes are up to date.
