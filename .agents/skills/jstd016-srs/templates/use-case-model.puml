@@ -1,0 +1,15 @@
+@startuml use-case-model
+left to right direction
+skinparam packageStyle rectangle
+
+title Use Case Model – <System name>
+
+actor "<Actor name>" as <actorId>
+
+rectangle "<System name>" {
+  usecase "UC01 <Use case name>" as UC01
+}
+
+<actorId> --> UC01
+
+@enduml

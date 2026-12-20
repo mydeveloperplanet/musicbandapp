@@ -1,0 +1,12 @@
+@startuml context-diagram
+!include <C4/C4_Context>
+
+title System Context diagram – <System name>
+
+Person(<actorId>, "<Actor name>")
+
+System(<systemId>, "<System name>")
+
+Rel(<actorId>, <systemId>, "IF-01")
+
+@enduml
