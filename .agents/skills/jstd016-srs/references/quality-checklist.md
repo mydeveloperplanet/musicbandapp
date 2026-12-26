@@ -1,6 +1,6 @@
 # Self-check (J-STD-016 Annex L, item 9 "Software item requirements")
 
-Run after every create/update. Fix what you can; record the rest as open issues in `06-notes.md`.
+Run after every create/update. Fix what you can; report the rest to the user (never as open issues in the SRS).
 
 | # | Criterion (Annex L) | Check |
 |---|---|---|
@@ -8,14 +8,15 @@ Run after every create/update. Fix what you can; record the rest as open issues 
 | b | Meets SOW, if applicable | Customer constraints from the input are reflected (3.12, 3.16). |
 | d | Understandable | Readable by customer and developers; terms defined in `06-notes.md`; no unexplained acronyms. |
 | e | Internally consistent | No contradictions; one term = one meaning; one concept = one name; no duplicate requirements. |
-| g | Covers allocated requirements | Every input statement is covered by ≥1 use case/requirement or listed as rejected/deferred with reason in `06-notes.md`. If an HLR document exists, every HLR item traces to ≥1 requirement in `05`. |
+| g | Covers allocated requirements | Every input statement is covered by ≥1 use case/requirement or reported to the user as rejected/deferred with reason. If an HLR document exists, every HLR item traces to ≥1 requirement in `05`. |
 | h | Feasible | No requirement violates known principles or is impossible to implement. |
 | i | Testable | Every requirement has an objective, feasible test; no vague words ("fast", "user-friendly", "etc.", "as appropriate") without a quantification. |
 
 Additional checks:
 
 - Every requirement uses "shall" and has a unique ID, a short title, a description, at least one rationale and a test method in full words (Demonstration/Test/Analysis/Inspection/Special).
-- The higher-level reference is present on every requirement if an HLR document exists, and absent on all requirements if not; it refers only to HLR items.
+- Every requirement uses the plain-text block format (heading, description, `Rationale:`, `Test method:`), never a table.
+- The `Reference:` line is present on every requirement if an HLR document exists, and absent on all requirements if not; it refers only to HLR items.
 - No design decisions stated as requirements (unless mandated by the customer → 3.12).
 - Every use case has ID, name, goal, primary/secondary actors, trigger, preconditions, ≥1 main success scenario, ≥1 alternative scenario, error and out-of-bounds handling, success postconditions and failed postconditions.
 - Scenario steps are numbered; every alternative and error flow states "Branches from" and "Ends" (rejoins at step n / use case fails).

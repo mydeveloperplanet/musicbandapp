@@ -20,9 +20,3 @@
 ## 6.4 Assumptions
 
 - <assumption>
-
-## 6.5 Open issues
-
-| ID | Issue | Related | Raised | Owner | Status |
-|---|---|---|---|---|---|
-| OI-001 | <unclear/contradictory/missing information> | <UC / requirement ID / HLR item, or –> | <date> | <who> | Open |

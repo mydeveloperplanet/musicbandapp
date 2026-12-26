@@ -7,15 +7,18 @@ itself: never create a conventions file or a conventions section in `docs/srs/`.
 
 - Every requirement has a project-unique ID `SRS.<PREFIX>_<NNN>` (see `id-conventions.md`).
 - Requirements are stated with **shall**; statements with *should*/*may*/*will* are informative.
-- Each requirement is written as a block (`templates/requirement-block.md`) with the fields:
-  - **Title** – short descriptive title, part of the heading
-  - **Description** – the requirement itself: one testable "shall" statement
-  - **Rationale** – one or more reasons why the requirement exists
-  - **Test method** – one or more of Demonstration, Test, Analysis, Inspection, Special
-    (in full words, see clause 4)
-  - **Higher-level reference** – ID and section of the customer high-level requirements
+- Each requirement is written as a plain-text block (`templates/requirement-block.md`), **never
+  as a table**:
+  - **Heading** – `#### <ID> - <title>`: the ID and a short descriptive title
+  - **Description** – paragraph directly below the heading: one testable "shall" statement
+  - **Rationale** – a line `<u>Rationale:</u> <reason>`; one separate `<u>Rationale:</u>` line per reason
+  - **Test method** – a line `<u>Test method:</u> <methods>`, one or more of Demonstration, Test,
+    Analysis, Inspection, Special (in full words, see clause 4)
+  - **Reference** – a line `<u>Reference:</u> <ID and section>` of the customer high-level requirements
     document (HLR) the requirement addresses. Present **only** if an HLR document exists;
-    otherwise the row is omitted in every block.
+    otherwise the line is omitted in every block.
+  - The labels `Rationale:`, `Test method:` and `Reference:` are underlined with `<u>…</u>` (Markdown has no underline syntax).
+  - Each element is a separate paragraph (blank line between them).
 - Use case requirements are derived from the use case scenarios in the same file.
 - A subclause without requirements states so explicitly.
 - Deleted requirements (after baselining) are struck through and their IDs are never reused.

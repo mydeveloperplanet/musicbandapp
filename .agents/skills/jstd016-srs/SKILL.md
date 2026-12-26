@@ -36,8 +36,10 @@ Accept any combination of:
 Look for them in `docs/` (and any path the user gives). If none are found, ask for their paths.
 Design information in user stories (technology stack, libraries, tools) goes to 3.12 as
 constraints; storage details (tables, columns) are design and are omitted.
-Never invent requirements: anything unclear, contradictory or missing becomes an **open issue**
-in `06-notes.md` and, if useful, a question to the user. Interview notes, grill-me answers, user
+Never invent requirements: anything unclear, contradictory or missing is asked as a
+question to the user in the conversation (or listed in the final report) and left out of the SRS
+until answered. **Never add open issues to the SRS** (no open issues section in `06-notes.md`
+or anywhere else). Interview notes, grill-me answers, user
 stories and conversation answers are working input only: they are **never**
 listed in `02-referenced-documents.md` and never referenced anywhere in the SRS. Only a customer
 high-level requirements document (HLR), if it exists, is recorded in `02` with a source ID
@@ -72,7 +74,7 @@ README.md                            identification, status, version, change his
   3.18-precedence-and-criticality.md
 04-qualification-provisions.md       requirement → test method matrix
 05-requirements-traceability.md      HLR ↔ requirement, both directions (if HLR exists)
-06-notes.md                          glossary, acronyms, assumptions, open issues
+06-notes.md                          glossary, acronyms, assumptions
 diagrams/
   context-diagram.puml               C4 system context diagram source
   context-diagram.svg                rendered diagram, embedded in 01-scope.md
@@ -143,8 +145,8 @@ and Services states that no use cases are specified yet.
 
 The user may ask for a partial draft (e.g. "only the context diagram and general information").
 Then: fill clause 1, 2, 6 and the general (non-functional) clauses from the available input; in
-`3.02-capabilities/README.md` state that no use cases are specified yet and list the candidate
-use cases as an open issue; do not create use case files. All clause files are still created.
+`3.02-capabilities/README.md` state that no use cases are specified yet; name the candidate use cases
+in the report to the user (not in the SRS); do not create use case files. All clause files are still created.
 If the scope is unclear, ask before writing.
 
 ## Workflow
@@ -169,12 +171,13 @@ If the scope is unclear, ask before writing.
    alternative/error flow states where it branches from (`S1 step 3`) and how it ends
    (`rejoins S1 at step 5` or `use case fails`). Use case requirements are **derived from the
    scenarios**. Rules for every requirement (all clauses 3.1–3.17):
-   - written as a block (see `templates/requirement-block.md` and `references/conventions.md`) with: unique ID per
-     `references/id-conventions.md`, short descriptive title, description, one or more
-     rationales, test method(s) in full words (Demonstration, Test, Analysis, Inspection,
-     Special), and a higher-level reference — **only** if a customer high-level requirements
-     document (HLR) exists; otherwise omit that field entirely. Interview notes, grill-me
-     answers and user stories are never higher-level references.
+   - written as a plain-text block, **never as a table** (see `templates/requirement-block.md`
+     and `references/conventions.md`): a `####` heading `<ID> - <title>` (unique ID per
+     `references/id-conventions.md`, short descriptive title), the description paragraph, one
+     underlined `<u>Rationale:</u>` line per rationale, an underlined `<u>Test method:</u>` line with the method(s) in full words
+     (Demonstration, Test, Analysis, Inspection, Special), and an underlined `<u>Reference:</u>` line — **only** if
+     a customer high-level requirements document (HLR) exists; otherwise omit that line
+     entirely. Interview notes, grill-me answers and user stories are never references.
    - the description is one testable statement using **"shall"**; quantify (response times,
      capacities, ranges)
    - use cases also cover alternative flows, error handling and out-of-bounds input
@@ -189,16 +192,16 @@ If the scope is unclear, ask before writing.
    (deleted ones marked). `05-requirements-traceability.md` traces requirements ↔ HLR items in
    both directions if an HLR document exists; otherwise it states "Not applicable — no
    higher-level requirements document exists." Every input statement is either covered by a
-   use case/requirement or listed as rejected/deferred with a reason in `06-notes.md`.
+   use case/requirement or reported to the user as rejected/deferred with a reason (not written in the SRS).
 8. **Update the 3.2 overview:** Use Case Model diagram, Actors table and Services list match the
    use case files and the context diagram.
 9. **Update `README.md`:** version (draft: `0.x`; baselined: bump minor per update), change
    history entry (date, version, summary, added/changed/deleted IDs), TOC and use case index in
    sort order.
-10. **Self-check** with `references/quality-checklist.md`; fix problems, list remaining ones as
-   open issues.
-11. **Report** to the user: files created/changed, IDs added/changed/deleted, open issues and
-   questions.
+10. **Self-check** with `references/quality-checklist.md`; fix problems, report remaining ones to
+   the user.
+11. **Report** to the user: files created/changed, IDs added/changed/deleted, remaining
+   problems, rejected/deferred input and questions.
 
 ## Status transitions
 

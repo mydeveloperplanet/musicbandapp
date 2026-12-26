@@ -22,4 +22,4 @@ Higher-level requirements are taken from <HLR source ID(s)> listed in [clause 2]
 | HLR item | Summary | SRS requirement(s) | Disposition |
 |---|---|---|---|
 | HLR-01 §2.3 | <short summary> | SRS.UC01_001 | Covered |
-| HLR-01 §2.4 | <short summary> | – | Rejected/Deferred – see 06-notes OI-001 |
+| HLR-01 §2.4 | <short summary> | – | Rejected/Deferred – <reason> |

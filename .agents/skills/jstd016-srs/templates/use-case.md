@@ -64,22 +64,25 @@ Ends: use case fails (see Failed postconditions)
 
 ## Requirements
 
-#### SRS.UC<nn>_001 — <Short descriptive title>
+#### SRS.UC<nn>_001 - <Short descriptive title>
 
-| Field | Value |
-|---|---|
-| Description | The software shall … |
-| Rationale | - <rationale 1><br>- <rationale 2> |
-| Test method | Test |
-| Higher-level reference | <HLR ID and section — omit this row if no HLR document exists> |
+The software shall …
 
-#### SRS.UC<nn>_002 — <Short descriptive title>
+<u>Rationale:</u> <rationale 1>
 
-| Field | Value |
-|---|---|
-| Description | When <invalid input>, the software shall … |
-| Rationale | - <rationale> |
-| Test method | Test, Inspection |
+<u>Rationale:</u> <rationale 2>
+
+<u>Test method:</u> Test
+
+<u>Reference:</u> <HLR ID and section — omit this line if no HLR document exists>
+
+#### SRS.UC<nn>_002 - <Short descriptive title>
+
+When <invalid input>, the software shall …
+
+<u>Rationale:</u> <rationale>
+
+<u>Test method:</u> Test, Inspection
 
 ## Input/output data
 

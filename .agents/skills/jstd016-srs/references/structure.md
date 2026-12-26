@@ -50,7 +50,7 @@ b) each higher-level requirement/source statement → the SRS requirement(s) add
 Here the higher level is **only** the customer high-level requirements document(s) (HLR), identified by source ID and section. Interview notes and grill-me answers are not traced here. If no HLR document exists, the clause states "Not applicable — no higher-level requirements document exists."
 
 ## 6 Notes → `06-notes.md`
-Background, rationale, glossary of terms, alphabetical list of acronyms/abbreviations, assumptions, open issues.
+Background, rationale, glossary of terms, alphabetical list of acronyms/abbreviations, assumptions. No open issues are recorded in the SRS.
 
 ## A Annexes
 Optional, lettered A, B, … ; referenced from the main body. Place in `docs/srs/annex-<letter>-<name>.md` if needed.
