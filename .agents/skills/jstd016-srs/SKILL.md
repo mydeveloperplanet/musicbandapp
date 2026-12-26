@@ -48,13 +48,13 @@ high-level requirements document (HLR), if it exists, is recorded in `02` with a
 ## Output layout (`docs/srs/`)
 
 ```
-README.md                            identification, status, version, change history, TOC, use case index
+00-introduction.md                   identification, status, version, change history, TOC, use case index
 01-scope.md                          1.1 Identification, 1.2 System overview, 1.3 Document overview
 02-referenced-documents.md
 03-requirements/
   3.01-states-and-modes.md
   3.02-capabilities/
-    README.md                        3.2 intro + unnumbered sections: Use Case Model, Actors, Services
+    000-introduction.md              3.2 intro + unnumbered sections: Use Case Model, Actors, Services
     <sort>-UC<nn>-<kebab-name>.md    one file per use case (3.2.x)
   3.03-external-interfaces.md
   3.04-internal-interfaces.md
@@ -79,7 +79,7 @@ diagrams/
   context-diagram.puml               C4 system context diagram source
   context-diagram.svg                rendered diagram, embedded in 01-scope.md
   use-case-model.puml                PlantUML use case diagram source
-  use-case-model.svg                 rendered diagram, embedded in 3.02-capabilities/README.md
+  use-case-model.svg                 rendered diagram, embedded in 3.02-capabilities/000-introduction.md
 ```
 
 The SRS contains **no conventions file or section**. The writing conventions in
@@ -95,7 +95,7 @@ organizations, history, operating sites and other background information are **n
 ## Capability overview (3.2)
 
 J-STD-016 paragraph numbering is never changed. The use case model, actors and services are
-placed in the introduction of 3.2 (`3.02-capabilities/README.md`) as **unnumbered** sections
+placed in the introduction of 3.2 (`3.02-capabilities/000-introduction.md`) as **unnumbered** sections
 before the first use case (3.2.1), so use case subclause numbers are not shifted:
 
 - **Use Case Model** – the rendered use case diagram (`diagrams/use-case-model.svg`) with a link
@@ -145,13 +145,13 @@ and Services states that no use cases are specified yet.
 
 The user may ask for a partial draft (e.g. "only the context diagram and general information").
 Then: fill clause 1, 2, 6 and the general (non-functional) clauses from the available input; in
-`3.02-capabilities/README.md` state that no use cases are specified yet; name the candidate use cases
+`3.02-capabilities/000-introduction.md` state that no use cases are specified yet; name the candidate use cases
 in the report to the user (not in the SRS); do not create use case files. All clause files are still created.
 If the scope is unclear, ask before writing.
 
 ## Workflow
 
-1. **Detect mode.** If `docs/srs/README.md` exists → *update mode*, else *create mode*.
+1. **Detect mode.** If `docs/srs/00-introduction.md` exists → *update mode*, else *create mode*.
    In create mode, if the input does not answer them, first ask the user about: users and
    roles, authentication, client platform (web/mobile), number of users, hosting, offline use,
    mandated technology stack, and the desired draft scope (see "Draft scope").
@@ -200,7 +200,7 @@ If the scope is unclear, ask before writing.
    use case/requirement or reported to the user as rejected/deferred with a reason (not written in the SRS).
 8. **Update the 3.2 overview:** Use Case Model diagram, Actors table and Services list match the
    use case files and the context diagram.
-9. **Update `README.md`:** version (draft: `0.x`; baselined: bump minor per update), change
+9. **Update `00-introduction.md`:** version (draft: `0.x`; baselined: bump minor per update), change
    history entry (date, version, summary, added/changed/deleted IDs), TOC and use case index in
    sort order.
 10. **Self-check** with `references/quality-checklist.md`; fix problems, report remaining ones to

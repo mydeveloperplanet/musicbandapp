@@ -14,7 +14,7 @@
 2. [Referenced documents](02-referenced-documents.md)
 3. Requirements
    - [3.1 Required states and modes](03-requirements/3.01-states-and-modes.md)
-   - [3.2 Capability requirements](03-requirements/3.02-capabilities/README.md)
+   - [3.2 Capability requirements](03-requirements/3.02-capabilities/000-introduction.md)
    - [3.3 External interface requirements](03-requirements/3.03-external-interfaces.md)
    - [3.4 Internal interface requirements](03-requirements/3.04-internal-interfaces.md)
    - [3.5 Internal data requirements](03-requirements/3.05-internal-data.md)
