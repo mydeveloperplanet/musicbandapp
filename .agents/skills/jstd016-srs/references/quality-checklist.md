@@ -18,9 +18,9 @@ Additional checks:
 - Every requirement uses the plain-text block format (heading, description, `Rationale:`, `Test method:`), never a table.
 - The `Reference:` line is present on every requirement if an HLR document exists, and absent on all requirements if not; it refers only to HLR items.
 - No design decisions stated as requirements (unless mandated by the customer → 3.12).
-- Every use case has ID, name, goal, primary/secondary actors, trigger, preconditions, ≥1 main success scenario, ≥1 alternative scenario, error and out-of-bounds handling, success postconditions and failed postconditions.
-- Scenario steps are numbered; every alternative and error flow states "Branches from" and "Ends" (rejoins at step n / use case fails).
-- Use case requirements are derived from and consistent with the scenarios.
+- Every use case has ID, name, goal, primary/secondary actors, trigger, preconditions, success and failed postconditions (all in the use case table), ≥1 main success scenario and an "Alternative and error flows" section; all scenarios lettered `A`, `B`, …. Scenarios are high level and use "the system".
+- Scenario steps are numbered; alternative/error flow steps are numbered after their branch step (`A.3.1`, or `A.3.a.1` for several branches), have no "Branches from" or "Ends:" line, and the last step states how the flow ends or where it continues. Error situations handled the same way are combined into one flow.
+- Use case requirements, if requested, are derived from and consistent with the scenarios.
 - IDs comply with `id-conventions.md`; in `Baselined` state no ID was renumbered or reused.
 - `04` lists every requirement exactly once; `05` does too if an HLR exists (otherwise it states "Not applicable"); deleted IDs marked.
 - §1.2 contains only a short description and the system context (diagram + reference to 3.2 Actors); no actor table.

@@ -19,20 +19,36 @@ itself: never create a conventions file or a conventions section in `docs/srs/`.
     otherwise the line is omitted in every block.
   - The labels `Rationale:`, `Test method:` and `Reference:` are underlined with `<u>…</u>` (Markdown has no underline syntax).
   - Each element is a separate paragraph (blank line between them).
-- Use case requirements are derived from the use case scenarios in the same file.
+- Use case requirements are derived from the use case scenarios in the same file, only on explicit user request.
 - A subclause without requirements states so explicitly.
 - Deleted requirements (after baselining) are struck through and their IDs are never reused.
 
 ## Use cases (3.2.x)
 
-- Each use case contains: ID, name, goal, primary and secondary actors, trigger, preconditions,
-  one or more main success scenarios, one or more alternative scenarios, error and out-of-bounds
-  handling, success postconditions and failed postconditions.
-- Main success scenarios are named `S1`, `S2`, …; alternative scenarios `A1`, `A2`, …; error
-  flows `E1`, `E2`, ….
-- Steps are numbered per scenario starting at 1. A step is referenced as `<scenario>.<step>`,
-  e.g. `S1.3`.
-- Every alternative and error flow states:
-  - **Branches from:** the scenario step where it starts (e.g. `S1 step 3`), or `any step`;
-  - **Ends:** either `rejoins <scenario> at step <n>` or
-    `use case fails (see Failed postconditions)`.
+- Use cases are written **without requirements**. Use case requirements (`SRS.UC<nn>_NNN`) are
+  only derived from the scenarios when the user explicitly asks for them.
+- The use case table (`Field | Value`) contains ID, name, status, goal, primary and secondary
+  actors, trigger, states/modes, preconditions, success postconditions and failed
+  postconditions. Goal, preconditions and postconditions are **rows in the table**, never
+  separate headings.
+- The software is always called **"the system"** in scenarios.
+- Scenarios stay at a **high level of detail**: what the actor and the system do, not formats,
+  field lists, limits, examples or message texts. Those details belong in the requirements.
+- All scenarios are labelled with capital letters `A`, `B`, `C`, …: first the main success
+  scenarios, then the alternative and error flows continue the sequence. Main scenario steps
+  are numbered 1, 2, … and referenced as `<scenario>.<step>`, e.g. `A.3`.
+- Alternative and error flows are in **one** section "Alternative and error flows", each with
+  a heading `<letter> – <name>` (e.g. `B – Cancel`). Their steps are numbered after the step they
+  branch from: `A.3.1`, `A.3.2`, …. If several flows branch from the same step, an extra
+  lower-case letter is added per flow: `A.3.a.1`, `A.3.a.2` for the first, `A.3.b.1` for the
+  second. No "Branches from:" line.
+- Exception: when a flow branches from a very early step of a short main scenario (e.g. right
+  after the first step), it is more readable to write the flow as a complete scenario that
+  repeats the preceding main scenario step(s), numbered 1, 2, … like a main scenario
+  (e.g. `B – No songs added yet`: 1. The band member opens the application. 2. The system …).
+- A flow that applies to the same step of several scenarios is written once with
+  "Also applies to B.3 and C.3."
+- Error situations that are handled the same way (e.g. all validation errors and save failures
+  of one step) are combined into **one** flow.
+- There is no "Ends:" line. The last step of a flow states how it ends: "…; the use case ends.",
+  "…; the use case fails." or "… and continues with A.4."

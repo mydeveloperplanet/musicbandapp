@@ -164,13 +164,16 @@ If the scope is unclear, ask before writing.
 4. **Analyse input.** Extract candidate statements; classify each into a clause (3.1–3.18) or a
    use case. Group functional behaviour into use cases (one user goal per use case). Separate
    requirements (conditions for acceptance) from design (leave to developer) – omit design.
-5. **Write/merge** using the `templates/`. Each use case contains: ID, name, goal, primary and
-   secondary actors, trigger, preconditions, one or more main success scenarios (`S1`, `S2`, …),
-   one or more alternative scenarios (`A1`, …), error and out-of-bounds handling (`E1`, …),
-   success postconditions and failed postconditions. Steps are numbered per scenario; every
-   alternative/error flow states where it branches from (`S1 step 3`) and how it ends
-   (`rejoins S1 at step 5` or `use case fails`). Use case requirements are **derived from the
-   scenarios**. Rules for every requirement (all clauses 3.1–3.17):
+5. **Write/merge** using the `templates/`. Each use case follows `templates/use-case.md` and
+   the use case rules in `references/conventions.md`: a table with ID, name, status, goal,
+   primary and secondary actors, trigger, states/modes, preconditions, success and failed
+   postconditions; all scenarios lettered `A`, `B`, … (main scenarios first) at a high level of
+   detail using "the system"; one section "Alternative and error flows" whose steps are
+   numbered after their branch step (`A.3.1`, or `A.3.a.1`/`A.3.b.1` for several branches),
+   ending in the last step (no "Ends:" line); error situations handled the same way combined
+   into one flow. **Do not write use case
+   requirements** unless the user explicitly asks for them; then derive them from the scenarios
+   and put the details (formats, limits, messages) there. Rules for every requirement (all clauses 3.1–3.17):
    - written as a plain-text block, **never as a table** (see `templates/requirement-block.md`
      and `references/conventions.md`): a `####` heading `<ID> - <title>` (unique ID per
      `references/id-conventions.md`, short descriptive title), the description paragraph, one
