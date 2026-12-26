@@ -20,6 +20,31 @@ itself: never create a conventions file or a conventions section in `docs/srs/`.
   - The labels `Rationale:`, `Test method:` and `Reference:` are underlined with `<u>…</u>` (Markdown has no underline syntax).
   - Each element is a separate paragraph (blank line between them).
 - Use case requirements are derived from the use case scenarios in the same file, only on explicit user request.
+
+## Level of detail of requirements
+
+Requirements state **capabilities and guarantees**, not implementation details. The SRS must
+not need an update when a small implementation detail changes.
+
+- Write each requirement at the level of "what the actor can do" or "what the system
+  guarantees": e.g. *"The system shall reject a song that is already in the repertoire."*
+- **Leave out** (they belong in user story acceptance criteria or are left to implementation):
+  exact message texts, field formats (e.g. `m:ss`), character limits and value ranges,
+  trimming of spaces, sort details of secondary items, UI placement (e.g. "next to the field"),
+  REST endpoints/HTTP status codes per use case, concurrency strategies, table/column details.
+- Do **not** turn 3.5 Internal data into a field catalogue (lengths, ranges, uniqueness per
+  column); keep it at the level of e.g. persistence.
+- Use case requirements cover the use case's behaviour as a whole — the main capability,
+  optional parts, rejection of invalid/duplicate input, cancel, and business rules such as
+  "labels differing only in upper/lower case are the same label". The scenarios support and
+  illustrate the requirements; requirements are not limited to what the scenarios leave out.
+- Behaviour that applies to all use cases (e.g. "when loading or storing fails, the system
+  informs the band member and leaves stored data unchanged") is stated **once** as a general
+  requirement (e.g. 3.16 `SRS.OR_NNN`), not repeated per use case.
+- A rule belongs to the use case where it happens (e.g. navigation to "Add song" belongs to
+  UC Add song, or is already covered by its trigger), not to the use case it starts from.
+- Do not add requirements for things that are obvious from the scenarios alone and carry no
+  acceptance value.
 - A subclause without requirements states so explicitly.
 - Deleted requirements (after baselining) are struck through and their IDs are never reused.
 
@@ -33,7 +58,8 @@ itself: never create a conventions file or a conventions section in `docs/srs/`.
   separate headings.
 - The software is always called **"the system"** in scenarios.
 - Scenarios stay at a **high level of detail**: what the actor and the system do, not formats,
-  field lists, limits, examples or message texts. Those details belong in the requirements.
+  field lists, limits, examples or message texts. Those details are left out of the SRS
+  (user story acceptance criteria or implementation).
 - All scenarios are labelled with capital letters `A`, `B`, `C`, …: first the main success
   scenarios, then the alternative and error flows continue the sequence. Main scenario steps
   are numbered 1, 2, … and referenced as `<scenario>.<step>`, e.g. `A.3`.

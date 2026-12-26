@@ -21,6 +21,7 @@ Additional checks:
 - Every use case has ID, name, goal, primary/secondary actors, trigger, preconditions, success and failed postconditions (all in the use case table), ≥1 main success scenario and an "Alternative and error flows" section; all scenarios lettered `A`, `B`, …. Scenarios are high level and use "the system".
 - Scenario steps are numbered; alternative/error flow steps are numbered after their branch step (`A.3.1`, or `A.3.a.1` for several branches), have no "Branches from" or "Ends:" line, and the last step states how the flow ends or where it continues. Error situations handled the same way are combined into one flow.
 - Use case requirements, if requested, are derived from and consistent with the scenarios.
+- Requirements are at capability level: no exact message texts, field formats, character limits, value ranges, UI placement or per-endpoint API details; common behaviour is stated once as a general requirement.
 - IDs comply with `id-conventions.md`; in `Baselined` state no ID was renumbered or reused.
 - `04` lists every requirement exactly once; `05` does too if an HLR exists (otherwise it states "Not applicable"); deleted IDs marked.
 - §1.2 contains only a short description and the system context (diagram + reference to 3.2 Actors); no actor table.

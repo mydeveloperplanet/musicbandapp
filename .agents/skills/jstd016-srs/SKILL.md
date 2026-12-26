@@ -173,7 +173,9 @@ If the scope is unclear, ask before writing.
    ending in the last step (no "Ends:" line); error situations handled the same way combined
    into one flow. **Do not write use case
    requirements** unless the user explicitly asks for them; then derive them from the scenarios
-   and put the details (formats, limits, messages) there. Rules for every requirement (all clauses 3.1–3.17):
+   at capability level (see "Level of detail of requirements" in `references/conventions.md`):
+   no message texts, formats, limits or other implementation details. Behaviour common to all
+   use cases (e.g. failure handling) becomes one general requirement (3.16), not one per use case. Rules for every requirement (all clauses 3.1–3.17):
    - written as a plain-text block, **never as a table** (see `templates/requirement-block.md`
      and `references/conventions.md`): a `####` heading `<ID> - <title>` (unique ID per
      `references/id-conventions.md`, short descriptive title), the description paragraph, one
