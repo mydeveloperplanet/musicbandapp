@@ -98,6 +98,45 @@
           </execution>
         </executions>
       </plugin>
+
+      <plugin>
+        <groupId>org.pitest</groupId>
+        <artifactId>pitest-maven</artifactId>
+        <configuration>
+          <mutationThreshold>70</mutationThreshold>
+          <excludedClasses>
+          </excludedClasses>
+          <excludedTestClasses>
+          </excludedTestClasses>
+          <avoidCallsTo>
+            <!-- PIT replaces its default list, so retain the defaults alongside the SLF4J exclusion. -->
+            <avoidCallsTo>org.slf4j</avoidCallsTo>
+            <avoidCallsTo>org.springframework.boot.SpringApplication</avoidCallsTo>
+            <avoidCallsTo>java.util.stream.StreamSupport</avoidCallsTo>
+          </avoidCallsTo>
+          <mutators>
+            <mutator>STRONGER</mutator>
+            <mutator>NON_VOID_METHOD_CALLS</mutator>
+          </mutators>
+          <features>
+            <feature>+auto_threads</feature>
+          </features>
+          <jvmArgs>
+            <jvmArg>-XX:+EnableDynamicAgentLoading</jvmArg>
+            <jvmArg>-Dliquibase.analytics.enabled=false</jvmArg>
+            <jvmArg>-XX:TieredStopAtLevel=2</jvmArg>
+          </jvmArgs>
+        </configuration>
+        <executions>
+          <execution>
+            <phase>verify</phase>
+            <goals>
+              <goal>mutationCoverage</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+
     </plugins>
   </build>
 
