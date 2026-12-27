@@ -15,6 +15,7 @@
   <properties>
     <java.version>25</java.version>
     <openapi-generator.version>7.26.0</openapi-generator.version>
+    <taikai.version>3.2.1</taikai.version>
   </properties>
 
   <dependencies>
@@ -40,6 +41,12 @@
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-webmvc-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.enofex</groupId>
+      <artifactId>taikai</artifactId>
+      <version>${taikai.version}</version>
       <scope>test</scope>
     </dependency>
   </dependencies>
