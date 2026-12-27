@@ -1,0 +1,23 @@
+@startuml sequence-UC01-<flow-name>
+title UC01 <Use case name> – <Diagram name>
+hide footbox
+
+actor "<Actor name>" as actor
+participant "SIC_001 <Frontend name>" as SIC001
+participant "SIC_002 <Backend name>" as SIC002
+database "SIC_003 <Database name>" as SIC003
+
+actor -> SIC001 : <user action>
+SIC001 -> SIC002 : <HTTP method> /api/<resource>
+SIC002 -> SIC003 : <persistence operation>
+alt <success>
+  SIC003 --> SIC002 : <result>
+  SIC002 --> SIC001 : <status> <response>
+  SIC001 --> actor : <shows result>
+else <failure>
+  SIC003 --> SIC002 : error
+  SIC002 --> SIC001 : <error status>
+  SIC001 --> actor : <informs actor>
+end
+
+@enduml

@@ -1,0 +1,18 @@
+@startuml container-diagram
+!include <C4/C4_Container>
+
+title Container diagram – <System name>
+
+Person(<actorId>, "<Actor name>")
+
+System_Boundary(<systemId>, "<System name>") {
+  Container(sic001, "SIC_001 <Frontend name>")
+  Container(sic002, "SIC_002 <Backend name>")
+  ContainerDb(sic003, "SIC_003 <Database name>")
+}
+
+Rel(<actorId>, sic001, "IF-01")
+Rel(sic001, sic002, "IF-02")
+Rel(sic002, sic003, "IF-03")
+
+@enduml

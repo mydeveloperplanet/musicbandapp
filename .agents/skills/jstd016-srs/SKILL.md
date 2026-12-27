@@ -19,8 +19,8 @@ Supporting files (read them when indicated):
 - `templates/` – one template per output file (`templates/context-diagram.puml` and
   `templates/use-case-model.puml` for the diagrams, `templates/requirement-block.md` for the
   requirement block format)
-- `scripts/render-diagrams.sh` – renders all `docs/srs/diagrams/*.puml` to SVG with the bundled
-  `scripts/plantuml.jar` (needs only Java, no internet)
+- `../_shared/scripts/render-diagrams.sh` – shared by the J-STD-016 skills; renders all `docs/srs/diagrams/*.puml` to SVG with the bundled
+  `../_shared/scripts/plantuml.jar` (needs only Java, no internet)
 
 ## Inputs
 
@@ -113,7 +113,7 @@ and Services states that no use cases are specified yet.
 - All diagrams are **PlantUML**; never use Mermaid.
 - PlantUML sources (`.puml`) are stored **only** in `docs/srs/diagrams/`; never inline them in
   markdown. Each source is rendered to an `.svg` with the same base name in the same directory:
-  `bash <skill-dir>/scripts/render-diagrams.sh docs/srs/diagrams`.
+  `bash <skill-dir>/../_shared/scripts/render-diagrams.sh docs/srs/diagrams`.
 - Markdown embeds the **SVG** with a relative image link and links the source below it:
   `![System context diagram](diagrams/context-diagram.svg)` +
   `Source: [diagrams/context-diagram.puml](diagrams/context-diagram.puml)`.
@@ -191,7 +191,7 @@ If the scope is unclear, ask before writing.
    - a requirement fitting several subclauses is stated once and referenced elsewhere
    - interface characteristics of external entities are written as assumptions or
      "When <entity> does X, the software shall …", never as requirements on that entity
-6. **Render diagrams:** run `scripts/render-diagrams.sh` whenever a `.puml` was created or
+6. **Render diagrams:** run `../_shared/scripts/render-diagrams.sh` whenever a `.puml` was created or
    changed; fix any PlantUML error.
 7. **Regenerate matrices:** `04-qualification-provisions.md` must list every requirement
    (deleted ones marked). `05-requirements-traceability.md` traces requirements ↔ HLR items in

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Renders all PlantUML diagrams of the SRS to SVG (next to the .puml sources).
-# Usage: render-diagrams.sh [diagrams-dir]   (default: docs/srs/diagrams)
+# Renders all PlantUML diagrams in a directory to SVG (next to the .puml sources).
+# Usage: render-diagrams.sh [diagrams-dir]   (e.g. docs/srs/diagrams, docs/sdd/diagrams)
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
