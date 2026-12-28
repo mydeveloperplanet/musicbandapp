@@ -16,64 +16,45 @@
 
 ## Main success scenarios
 
-### A – Edit song details
+### A – Edit song
 
 1. The band member chooses to edit a song.
 2. The system shows the artist, title, length and labels of the song.
-3. The band member changes the artist, title and/or length and saves.
-4. The system checks the input and verifies that no other song with the same artist and title exists.
-5. The system stores the changes, confirms the save and shows the song list with the changed song.
+3. Optionally, the band member changes the artist, title and/or length.
+4. Optionally, the band member selects existing labels to add and/or deselects labels of the song.
+5. The band member saves.
+6. The system checks the input and verifies that no other song with the same artist and title exists.
+7. The system stores the changes, confirms the save and shows the song list with the changed song.
 
-### B – Add label
-
-1. The band member chooses to edit a song.
-2. The system shows the artist, title, length and labels of the song.
-3. The band member adds a label by picking an existing label suggested by the system or by typing a new one, and saves.
-4. The system checks the labels.
-5. The system stores the labels of the song, creating labels that do not exist yet, confirms the save and shows the song list with the changed song.
-
-A label that differs only in upper/lower case from an existing label is the existing label. Adding a label the song already has changes nothing.
-
-### C – Remove label
-
-1. The band member chooses to edit a song.
-2. The system shows the artist, title, length and labels of the song.
-3. The band member removes one of the labels of the song and saves.
-4. The system stores the labels of the song, confirms the save and shows the song list with the changed song.
-
-A removed label stays available for other songs, also when no song uses it any more.
+A label that is deselected stays available for other songs, also when no song uses it any more.
 
 ## Alternative and error flows
 
-### D – Invalid input
+### B – Invalid input
 
-Also applies to B.4.
+A.6.a.1. The system finds that the input is invalid, or that a selected label no longer exists.
 
-A.4.a.1. The system finds that the input is invalid.
+A.6.a.2. The system shows what is invalid and stores nothing.
 
-A.4.a.2. The system shows what is invalid and stores nothing.
+A.6.a.3. The band member corrects the input and continues with A.3.
 
-A.4.a.3. The band member corrects the input and continues with A.3.
+### C – Duplicate song
 
-### E – Duplicate song
+A.6.b.1. The system finds that another song with the same artist and title, ignoring upper/lower case, already exists.
 
-A.4.b.1. The system finds that another song with the same artist and title, ignoring upper/lower case, already exists.
+A.6.b.2. The system shows that the song already exists and stores nothing.
 
-A.4.b.2. The system shows that the song already exists and stores nothing.
+A.6.b.3. The band member changes the input and continues with A.3.
 
-A.4.b.3. The band member changes the input and continues with A.3.
+### D – Song no longer exists
 
-### F – Song no longer exists
+A.6.c.1. The system finds that the song no longer exists.
 
-Also applies to B.4 and C.4.
+A.6.c.2. The system shows that the song no longer exists, stores nothing and shows the song list; the use case fails.
 
-A.4.c.1. The system finds that the song no longer exists.
+### E – Cancel
 
-A.4.c.2. The system shows that the song no longer exists, stores nothing and shows the song list; the use case fails.
-
-### G – Cancel
-
-Also applies to B.3 and C.3.
+Also applies to A.4 and A.5.
 
 A.3.1. The band member cancels instead of saving.
 

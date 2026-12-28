@@ -48,5 +48,5 @@
 
 | Version | Date | Status | Summary | Added | Changed | Deleted |
 |---|---|---|---|---|---|---|
-| 0.2 | 2026-12-28 | Draft | Use cases added | UC01, UC02, UC03, UC04 | Use case model | – |
+| 0.2 | 2026-12-28 | Draft | Use cases added | UC01, UC02, UC03, UC04 | Use case model; UC01/UC03 merged into one scenario each, labels only selected (created in UC04) | – |
 | 0.1 | 2026-12-28 | Draft | Initial skeleton: scope, system context, general requirements | IF-01, SRS.EI_001, SRS.ID_001, SRS.SP_001, SRS.EN_001, SRS.EN_002, SRS.QF_001, SRS.DC_001–SRS.DC_006, SRS.PR_001, SRS.OR_001, SRS.OR_002 | – | – |
