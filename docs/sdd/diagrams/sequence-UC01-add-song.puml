@@ -1,0 +1,41 @@
+@startuml sequence-UC01-add-song
+title UC01 Add song
+hide footbox
+
+actor "Band Member" as actor
+participant "SIC_001 Web frontend" as SIC001
+participant "SIC_002 Backend application" as SIC002
+database "SIC_003 Database" as SIC003
+
+actor -> SIC001 : choose to add a song
+SIC001 -> SIC002 : GET /api/labels
+SIC002 -> SIC003 : read labels
+SIC003 --> SIC002 : labels
+SIC002 --> SIC001 : labels
+SIC001 --> actor : song form with labels
+actor -> SIC001 : enter details, select labels
+alt save
+  actor -> SIC001 : save
+  SIC001 -> SIC002 : POST /api/songs
+  SIC002 -> SIC002 : validate input
+  alt valid
+    SIC002 -> SIC003 : check song with same artist and title
+    alt no duplicate
+      SIC002 -> SIC003 : store song with label references
+      SIC003 --> SIC002 : stored
+      SIC002 --> SIC001 : stored song
+      SIC001 --> actor : confirmation, song list
+    else duplicate
+      SIC002 --> SIC001 : conflict error
+      SIC001 --> actor : song already exists
+    end
+  else invalid input or unknown label
+    SIC002 --> SIC001 : validation error
+    SIC001 --> actor : invalid input shown
+  end
+else cancel
+  actor -> SIC001 : cancel
+  SIC001 --> actor : song list
+end
+
+@enduml

@@ -1,0 +1,41 @@
+@startuml sequence-UC04-list-create-rename-labels
+title UC04 Manage labels – List, create and rename labels
+hide footbox
+
+actor "Band Member" as actor
+participant "SIC_001 Web frontend" as SIC001
+participant "SIC_002 Backend application" as SIC002
+database "SIC_003 Database" as SIC003
+
+actor -> SIC001 : choose to manage labels
+SIC001 -> SIC002 : GET /api/labels
+SIC002 -> SIC003 : read labels, sorted
+SIC003 --> SIC002 : labels
+SIC002 --> SIC001 : labels
+SIC001 --> actor : label list
+opt create or rename
+  actor -> SIC001 : choose create or rename, enter name
+  alt save
+    actor -> SIC001 : save
+    alt create
+      SIC001 -> SIC002 : POST /api/labels
+    else rename
+      SIC001 -> SIC002 : PUT /api/labels/{id}
+    end
+    SIC002 -> SIC003 : check other label with same name
+    alt name unique
+      SIC002 -> SIC003 : store label
+      SIC003 --> SIC002 : stored
+      SIC002 --> SIC001 : stored label
+      SIC001 --> actor : updated label list
+    else name exists
+      SIC002 --> SIC001 : conflict error
+      SIC001 --> actor : label already exists
+    end
+  else cancel
+    actor -> SIC001 : cancel
+    SIC001 --> actor : label list
+  end
+end
+
+@enduml

@@ -1,0 +1,30 @@
+@startuml sequence-UC04-delete-label
+title UC04 Manage labels – Delete label
+hide footbox
+
+actor "Band Member" as actor
+participant "SIC_001 Web frontend" as SIC001
+participant "SIC_002 Backend application" as SIC002
+database "SIC_003 Database" as SIC003
+
+actor -> SIC001 : choose to delete a label
+SIC001 --> actor : ask confirmation
+alt confirmed
+  actor -> SIC001 : confirm
+  SIC001 -> SIC002 : DELETE /api/labels/{id}
+  SIC002 -> SIC003 : check label in use
+  alt not in use
+    SIC002 -> SIC003 : delete label
+    SIC003 --> SIC002 : deleted
+    SIC002 --> SIC001 : deleted
+    SIC001 --> actor : updated label list
+  else in use
+    SIC002 --> SIC001 : conflict error
+    SIC001 --> actor : label in use, label list
+  end
+else not confirmed
+  actor -> SIC001 : do not confirm
+  SIC001 --> actor : label list
+end
+
+@enduml

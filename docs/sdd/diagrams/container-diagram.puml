@@ -1,0 +1,18 @@
+@startuml container-diagram
+!include <C4/C4_Container>
+
+title Container diagram – Music Band App
+
+Person(bandMember, "Band Member")
+
+System_Boundary(musicBandApp, "Music Band App") {
+  Container(sic001, "SIC_001 Web frontend")
+  Container(sic002, "SIC_002 Backend application")
+  ContainerDb(sic003, "SIC_003 Database")
+}
+
+Rel(bandMember, sic001, "IF-01")
+Rel(sic001, sic002, "IF-02")
+Rel(sic002, sic003, "IF-03")
+
+@enduml

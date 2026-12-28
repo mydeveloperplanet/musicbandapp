@@ -1,0 +1,21 @@
+@startuml sequence-UC02-view-repertoire
+title UC02 View repertoire
+hide footbox
+
+actor "Band Member" as actor
+participant "SIC_001 Web frontend" as SIC001
+participant "SIC_002 Backend application" as SIC002
+database "SIC_003 Database" as SIC003
+
+actor -> SIC001 : open Music Band App
+SIC001 -> SIC002 : GET /api/songs
+SIC002 -> SIC003 : read songs with labels, sorted
+SIC003 --> SIC002 : songs
+SIC002 --> SIC001 : songs
+alt songs present
+  SIC001 --> actor : song list
+else no songs
+  SIC001 --> actor : no songs added yet
+end
+
+@enduml
