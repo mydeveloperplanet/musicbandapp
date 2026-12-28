@@ -2,7 +2,7 @@
 
 Covers SRS flow(s): A, B, C, E, F.
 
-A rename changes only the label itself; songs refer to it by identity (SDD.DD_008).
+A rename changes only the label itself; songs refer to labels by their identifier (IF-02).
 
 ![UC04 List, create and rename labels](../../../diagrams/sequence-UC04-list-create-rename-labels.svg)
 
