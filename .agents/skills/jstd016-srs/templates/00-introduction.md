@@ -35,14 +35,8 @@
 5. [Requirements traceability](05-requirements-traceability.md)
 6. [Notes](06-notes.md)
 
-## Use case index (sort order)
-
-| 3.2.x | UC | Name | Status | File |
-|---|---|---|---|---|
-| 3.2.1 | UC01 | <name> | Active | [link](03-requirements/3.02-capabilities/010-UC01-<name>.md) |
-
 ## Change history
 
-| Version | Date | Status | Summary | Added | Changed | Deleted |
-|---|---|---|---|---|---|---|
-| 0.1 | <YYYY-MM-DD> | Draft | Initial version | all | – | – |
+| Version | Date | Status | Summary |
+|---|---|---|---|
+| 0.1 | <YYYY-MM-DD> | Draft | Initial version |

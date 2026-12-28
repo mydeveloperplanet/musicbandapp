@@ -32,6 +32,6 @@
 
 ## Change history
 
-| Version | Date | Status | Summary | Added | Changed | Deleted |
-|---|---|---|---|---|---|---|
-| 0.1 | <YYYY-MM-DD> | Draft | Test analysis | – | – | – |
+| Version | Date | Status | Summary |
+|---|---|---|---|
+| 0.1 | <YYYY-MM-DD> | Draft | Test analysis |

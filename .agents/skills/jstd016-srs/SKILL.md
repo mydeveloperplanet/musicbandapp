@@ -48,7 +48,7 @@ high-level requirements document (HLR), if it exists, is recorded in `02` with a
 ## Output layout (`docs/srs/`)
 
 ```
-00-introduction.md                   identification, status, version, change history, TOC, use case index
+00-introduction.md                   identification, status, version, change history, TOC
 01-scope.md                          1.1 Identification, 1.2 System overview, 1.3 Document overview
 02-referenced-documents.md
 03-requirements/
@@ -201,8 +201,7 @@ If the scope is unclear, ask before writing.
 8. **Update the 3.2 overview:** Use Case Model diagram, Actors table and Services list match the
    use case files and the context diagram.
 9. **Update `00-introduction.md`:** version (draft: `0.x`; baselined: bump minor per update), change
-   history entry (date, version, summary, added/changed/deleted IDs), TOC and use case index in
-   sort order.
+   history entry (date, version, short one-sentence summary) and TOC. No use case index.
 10. **Self-check** with `references/quality-checklist.md`; fix problems, report remaining ones to
    the user.
 11. **Report** to the user: files created/changed, IDs added/changed/deleted, remaining

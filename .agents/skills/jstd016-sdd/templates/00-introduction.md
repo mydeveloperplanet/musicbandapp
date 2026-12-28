@@ -27,6 +27,6 @@
 
 ## Change history
 
-| Version | Date | Status | Summary | Added | Changed | Deleted |
-|---|---|---|---|---|---|---|
-| 0.1 | <YYYY-MM-DD> | Draft | Initial version | all | – | – |
+| Version | Date | Status | Summary |
+|---|---|---|---|
+| 0.1 | <YYYY-MM-DD> | Draft | Initial version |

@@ -219,8 +219,8 @@ state machine) — ask the user first.
    unallocated ones to the user (design-irrelevant requirements, e.g. training, may be marked
    "Not allocated – no design impact").
 9. **Update `00-introduction.md`:** version (draft `0.x`; baselined: bump minor per update),
-   the SRS version it is based on, change history entry (date, version, summary, added/changed/
-   deleted IDs), TOC including the 4.2.x use case files/folders and 4.2.x.y flow files in sort order.
+   the SRS version it is based on, change history entry (date, version, short one-sentence
+   summary), TOC including the 4.2.x use case files/folders and 4.2.x.y flow files in sort order.
 10. **Self-check** with `references/quality-checklist.md`; fix problems, report remaining ones.
 11. **Report** to the user: files created/changed, IDs added/changed/deleted, unallocated SRS
     requirements, ADR conflicts, **suggested new ADRs**, and open questions.

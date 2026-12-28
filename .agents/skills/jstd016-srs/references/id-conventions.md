@@ -54,7 +54,7 @@ Position is controlled by a separate three-digit **sort prefix** in the file nam
 - New SRS: sort prefixes in steps of 10 (`010`, `020`, …).
 - Insert between two use cases: pick a free value in between.
 - If no free value remains, renumber **only sort prefixes** (steps of 10 again, rename files,
-  update index). UC numbers and requirement IDs never change because of re-sorting.
+  update links). UC numbers and requirement IDs never change because of re-sorting.
 - The use case's 3.2.x subclause number in the document follows sort order and is derived,
   not stored as an identity.
 
