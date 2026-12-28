@@ -19,7 +19,7 @@
 ### A – View songs
 
 1. The band member opens the Music Band App.
-2. The system shows the list of all songs in the repertoire, sorted by artist and title, with for each song its artist, title, length and labels.
+2. The system shows the list of all songs in the repertoire, sorted by title and artist, with for each song its artist, title, length and labels.
 
 ## Alternative and error flows
 
@@ -40,7 +40,7 @@ The system shall show all songs in the repertoire, with for each song its artist
 
 #### SRS.UC02_002 - Song sort order
 
-The system shall show the songs sorted by artist and then by title, ignoring upper/lower case.
+The system shall show the songs sorted by title and then by artist, ignoring upper/lower case.
 
 <u>Rationale:</u> A predictable order makes it easy to find a song in the repertoire.
 

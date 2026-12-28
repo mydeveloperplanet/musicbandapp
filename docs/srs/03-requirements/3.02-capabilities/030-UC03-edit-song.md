@@ -26,8 +26,6 @@
 6. The system checks the input and verifies that no other song with the same artist and title exists.
 7. The system stores the changes, confirms the save and shows the song list with the changed song.
 
-A label that is deselected stays available for other songs, also when no song uses it any more.
-
 ## Alternative and error flows
 
 ### B – Invalid input
@@ -72,15 +70,7 @@ The system shall offer the existing labels and enable the band member to add lab
 
 <u>Test method:</u> Test
 
-#### SRS.UC03_003 - Removed label remains available
-
-When a label is removed from a song, the system shall keep the label available for other songs, also when no song uses it any more.
-
-<u>Rationale:</u> Labels are maintained independently of songs (UC04).
-
-<u>Test method:</u> Test
-
-#### SRS.UC03_004 - Reject invalid song changes
+#### SRS.UC03_003 - Reject invalid song changes
 
 When the changed input is invalid or a selected label no longer exists, the system shall show what is invalid and leave the song and its labels unchanged.
 
@@ -88,7 +78,7 @@ When the changed input is invalid or a selected label no longer exists, the syst
 
 <u>Test method:</u> Test
 
-#### SRS.UC03_005 - Reject duplicate song on edit
+#### SRS.UC03_004 - Reject duplicate song on edit
 
 The system shall reject changes that give a song the same artist and title, ignoring upper/lower case, as another song in the repertoire, show that the song already exists and leave the song unchanged.
 
@@ -96,7 +86,7 @@ The system shall reject changes that give a song the same artist and title, igno
 
 <u>Test method:</u> Test
 
-#### SRS.UC03_006 - Cancel editing a song
+#### SRS.UC03_005 - Cancel editing a song
 
 When the band member cancels editing a song, the system shall leave the song and its labels unchanged and show the song list.
 
@@ -104,7 +94,7 @@ When the band member cancels editing a song, the system shall leave the song and
 
 <u>Test method:</u> Test
 
-#### SRS.UC03_007 - Confirm changed song
+#### SRS.UC03_006 - Confirm changed song
 
 After storing the changes, the system shall confirm the save and show the song list with the changed song.
 

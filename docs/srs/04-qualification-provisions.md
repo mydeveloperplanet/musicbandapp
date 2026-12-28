@@ -26,19 +26,17 @@
 | SRS.UC01_006 | Confirm added song | 3.2.2 | | x | | | | |
 | SRS.UC03_001 | Edit song details | 3.2.3 | | x | | | | |
 | SRS.UC03_002 | Change labels of a song | 3.2.3 | | x | | | | |
-| SRS.UC03_003 | Removed label remains available | 3.2.3 | | x | | | | |
-| SRS.UC03_004 | Reject invalid song changes | 3.2.3 | | x | | | | |
-| SRS.UC03_005 | Reject duplicate song on edit | 3.2.3 | | x | | | | |
-| SRS.UC03_006 | Cancel editing a song | 3.2.3 | | x | | | | |
-| SRS.UC03_007 | Confirm changed song | 3.2.3 | | x | | | | |
+| SRS.UC03_003 | Reject invalid song changes | 3.2.3 | | x | | | | |
+| SRS.UC03_004 | Reject duplicate song on edit | 3.2.3 | | x | | | | |
+| SRS.UC03_005 | Cancel editing a song | 3.2.3 | | x | | | | |
+| SRS.UC03_006 | Confirm changed song | 3.2.3 | | x | | | | |
 | SRS.UC04_001 | List labels | 3.2.4 | | x | | | | |
 | SRS.UC04_002 | Create label | 3.2.4 | | x | | | | |
 | SRS.UC04_003 | Unique label names | 3.2.4 | | x | | | | |
-| SRS.UC04_004 | Reject invalid label name | 3.2.4 | | x | | | | |
-| SRS.UC04_005 | Rename label | 3.2.4 | | x | | | | |
-| SRS.UC04_006 | Delete unused label | 3.2.4 | | x | | | | |
-| SRS.UC04_007 | Refuse deleting a label in use | 3.2.4 | | x | | | | |
-| SRS.UC04_008 | Cancel label changes | 3.2.4 | | x | | | | |
+| SRS.UC04_004 | Rename label | 3.2.4 | | x | | | | |
+| SRS.UC04_005 | Delete unused label | 3.2.4 | | x | | | | |
+| SRS.UC04_006 | Refuse deleting a label in use | 3.2.4 | | x | | | | |
+| SRS.UC04_007 | Cancel label changes | 3.2.4 | | x | | | | |
 | SRS.EI_001 | Web-based user interface | 3.3.2 | x | | | | | |
 | SRS.ID_001 | Persistent data | 3.5 | | x | | | | |
 | SRS.SP_001 | No authentication | 3.8 | x | | | | | |

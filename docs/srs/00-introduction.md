@@ -48,6 +48,6 @@
 
 | Version | Date | Status | Summary | Added | Changed | Deleted |
 |---|---|---|---|---|---|---|
-| 0.3 | 2026-12-28 | Draft | Use case requirements added | SRS.UC02_001–SRS.UC02_004, SRS.UC01_001–SRS.UC01_006, SRS.UC03_001–SRS.UC03_007, SRS.UC04_001–SRS.UC04_008 | UC03: flow "Song no longer exists" removed (songs cannot be deleted); UC04: only unused labels can be deleted, flow I "Label in use" added; all requirements reworded from "the software" to "the system"; UC02 trigger/steps: "opens the Music Band App" | – |
+| 0.3 | 2026-12-28 | Draft | Use case requirements added | SRS.UC02_001–SRS.UC02_004, SRS.UC01_001–SRS.UC01_006, SRS.UC03_001–SRS.UC03_006, SRS.UC04_001–SRS.UC04_007 | UC03: flow "Song no longer exists" removed (songs cannot be deleted); UC04: only unused labels can be deleted, flow I "Label in use" added; all requirements reworded from "the software" to "the system"; UC02 trigger/steps: "opens the Music Band App"; UC02 songs sorted by title, then artist; UC04 flow "Invalid name" removed and flows re-lettered; draft renumbering after removing "Removed label remains available" (UC03) and "Reject invalid label name" (UC04) | – |
 | 0.2 | 2026-12-28 | Draft | Use cases added | UC01, UC02, UC03, UC04 | Use case model; UC01/UC03 merged into one scenario each, labels only selected (created in UC04) | – |
 | 0.1 | 2026-12-28 | Draft | Initial skeleton: scope, system context, general requirements | IF-01, SRS.EI_001, SRS.ID_001, SRS.SP_001, SRS.EN_001, SRS.EN_002, SRS.QF_001, SRS.DC_001–SRS.DC_006, SRS.PR_001, SRS.OR_001, SRS.OR_002 | – | – |
