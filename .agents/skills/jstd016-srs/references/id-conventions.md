@@ -70,7 +70,7 @@ In `Baselined` state:
 - **Added** requirement → next free number for the prefix (highest ever + 1).
 - **Changed** requirement → same ID; append `*Changed (vX.Y): <reason>*`.
 - **Deleted** requirement → keep the row, strike through the text:
-  `~~The software shall …~~ *Deleted (vX.Y): <reason>*`. The number is never reused.
+  `~~The system shall …~~ *Deleted (vX.Y): <reason>*`. The number is never reused.
 - **Deleted use case** → keep the file, mark the use case `Deleted (vX.Y)` at the top, strike
   through its requirements.
 - **Moved** requirement (wrong clause) → delete old ID, add a new ID in the right clause, and

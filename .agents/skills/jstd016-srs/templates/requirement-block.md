@@ -2,7 +2,7 @@
      Omit the "Reference:" line if no HLR document exists. -->
 #### SRS.<PREFIX>_001 - <Short descriptive title>
 
-The software shall …
+The system shall …
 
 <u>Rationale:</u> <rationale 1>
 

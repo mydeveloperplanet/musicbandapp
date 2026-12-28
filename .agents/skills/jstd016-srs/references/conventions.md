@@ -56,7 +56,11 @@ not need an update when a small implementation detail changes.
   actors, trigger, states/modes, preconditions, success postconditions and failed
   postconditions. Goal, preconditions and postconditions are **rows in the table**, never
   separate headings.
-- The software is always called **"the system"** in scenarios.
+- The software is always called **"the system"** — in requirements ("The system shall …"),
+  scenarios and all other SRS text; never "the software", "the application" or "the app".
+  When an actor starts or opens it, the product name is used (e.g. "The band member opens the
+  Music Band App."). Fixed J-STD-016 terms (clause titles such as "Software item …", test method
+  definitions) are kept as in the standard.
 - Scenarios stay at a **high level of detail**: what the actor and the system do, not formats,
   field lists, limits, examples or message texts. Those details are left out of the SRS
   (user story acceptance criteria or implementation).
@@ -71,7 +75,7 @@ not need an update when a small implementation detail changes.
 - Exception: when a flow branches from a very early step of a short main scenario (e.g. right
   after the first step), it is more readable to write the flow as a complete scenario that
   repeats the preceding main scenario step(s), numbered 1, 2, … like a main scenario
-  (e.g. `B – No songs added yet`: 1. The band member opens the application. 2. The system …).
+  (e.g. `B – No songs added yet`: 1. The band member opens the Music Band App. 2. The system …).
 - A flow that applies to the same step of several scenarios is written once with
   "Also applies to B.3 and C.3."
 - Error situations that are handled the same way (e.g. all validation errors and save failures

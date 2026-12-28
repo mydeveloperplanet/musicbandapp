@@ -51,3 +51,53 @@ Also applies to A.4 and A.5.
 A.3.1. The band member cancels instead of saving.
 
 A.3.2. The system stores nothing and shows the song list; the use case ends.
+
+## Requirements
+
+#### SRS.UC01_001 - Add song
+
+The system shall enable the band member to add a song to the repertoire with an artist, a title and a length, all three of which are mandatory.
+
+<u>Rationale:</u> The repertoire is the basis for choosing songs for set lists.
+
+<u>Test method:</u> Test
+
+#### SRS.UC01_002 - Select labels for a new song
+
+The system shall offer the existing labels and enable the band member to optionally select one or more of them for the song being added.
+
+<u>Rationale:</u> Labels characterize songs; only existing labels are used so that each label has one spelling (labels are created in UC04).
+
+<u>Test method:</u> Test
+
+#### SRS.UC01_003 - Reject invalid song input
+
+When the input is invalid or a selected label no longer exists, the system shall show what is invalid and store nothing.
+
+<u>Rationale:</u> Only complete and valid songs may enter the repertoire.
+
+<u>Test method:</u> Test
+
+#### SRS.UC01_004 - Reject duplicate song
+
+The system shall reject a song whose artist and title, ignoring upper/lower case, are equal to those of a song already in the repertoire, show that the song already exists and store nothing.
+
+<u>Rationale:</u> A song must occur only once in the repertoire.
+
+<u>Test method:</u> Test
+
+#### SRS.UC01_005 - Cancel adding a song
+
+When the band member cancels adding a song, the system shall store nothing and show the song list.
+
+<u>Rationale:</u> The band member must be able to abandon input without side effects.
+
+<u>Test method:</u> Test
+
+#### SRS.UC01_006 - Confirm added song
+
+After storing the song, the system shall confirm the save and show the song list including the new song.
+
+<u>Rationale:</u> The band member must know that the song was added.
+
+<u>Test method:</u> Test

@@ -190,7 +190,7 @@ If the scope is unclear, ask before writing.
      *"Not applicable."* — never leave it empty or delete the file
    - a requirement fitting several subclauses is stated once and referenced elsewhere
    - interface characteristics of external entities are written as assumptions or
-     "When <entity> does X, the software shall …", never as requirements on that entity
+     "When <entity> does X, the system shall …", never as requirements on that entity
 6. **Render diagrams:** run `../_shared/scripts/render-diagrams.sh` whenever a `.puml` was created or
    changed; fix any PlantUML error.
 7. **Regenerate matrices:** `04-qualification-provisions.md` must list every requirement

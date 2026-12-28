@@ -15,6 +15,7 @@ Run after every create/update. Fix what you can; report the rest to the user (ne
 Additional checks:
 
 - Every requirement uses "shall" and has a unique ID, a short title, a description, at least one rationale and a test method in full words (Demonstration/Test/Analysis/Inspection/Special).
+- The software is called "the system" everywhere (product name when an actor opens it); no "the software", "the application" or "the app" outside fixed J-STD-016 terms.
 - Every requirement uses the plain-text block format (heading, description, `Rationale:`, `Test method:`), never a table.
 - The `Reference:` line is present on every requirement if an HLR document exists, and absent on all requirements if not; it refers only to HLR items.
 - No design decisions stated as requirements (unless mandated by the customer → 3.12).

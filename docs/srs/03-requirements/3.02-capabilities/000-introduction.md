@@ -19,4 +19,4 @@ Source: [diagrams/use-case-model.puml](../../diagrams/use-case-model.puml)
 - **[UC02 View repertoire](010-UC02-view-repertoire.md)** (3.2.1) – The band member sees all songs in the repertoire with their labels.
 - **[UC01 Add song](020-UC01-add-song.md)** (3.2.2) – The band member adds a song, optionally with existing labels, to the repertoire.
 - **[UC03 Edit song](030-UC03-edit-song.md)** (3.2.3) – The band member changes the details of a song and selects or deselects its labels.
-- **[UC04 Manage labels](040-UC04-manage-labels.md)** (3.2.4) – The band member lists, creates, renames and deletes labels.
+- **[UC04 Manage labels](040-UC04-manage-labels.md)** (3.2.4) – The band member lists, creates, renames and deletes unused labels.
