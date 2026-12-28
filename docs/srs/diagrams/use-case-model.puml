@@ -1,0 +1,12 @@
+@startuml use-case-model
+left to right direction
+skinparam packageStyle rectangle
+
+title Use Case Model – Music Band App
+
+actor "Band Member" as bandMember
+
+rectangle "Music Band App" {
+}
+
+@enduml

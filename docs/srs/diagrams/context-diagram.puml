@@ -1,0 +1,12 @@
+@startuml context-diagram
+!include <C4/C4_Context>
+
+title System Context diagram – Music Band App
+
+Person(bandMember, "Band Member")
+
+System(musicBandApp, "Music Band App")
+
+Rel(bandMember, musicBandApp, "IF-01")
+
+@enduml
