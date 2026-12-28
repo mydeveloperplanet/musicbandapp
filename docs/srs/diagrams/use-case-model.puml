@@ -7,6 +7,15 @@ title Use Case Model – Music Band App
 actor "Band Member" as bandMember
 
 rectangle "Music Band App" {
+  usecase "UC02 View repertoire" as UC02
+  usecase "UC01 Add song" as UC01
+  usecase "UC03 Edit song" as UC03
+  usecase "UC04 Manage labels" as UC04
 }
+
+bandMember --> UC02
+bandMember --> UC01
+bandMember --> UC03
+bandMember --> UC04
 
 @enduml

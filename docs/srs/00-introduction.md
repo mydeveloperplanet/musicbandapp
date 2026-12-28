@@ -5,7 +5,7 @@
 | Document | SRS-MBA |
 | Standard | J-STD-016-1995, Annex F.2.4 |
 | Status | Draft |
-| Version | 0.1 |
+| Version | 0.2 |
 | Date | 2026-12-28 |
 
 ## Table of contents
@@ -37,10 +37,16 @@
 
 ## Use case index (sort order)
 
-No use cases are specified yet.
+| § | UC | Name |
+|---|---|---|
+| 3.2.1 | UC02 | [View repertoire](03-requirements/3.02-capabilities/010-UC02-view-repertoire.md) |
+| 3.2.2 | UC01 | [Add song](03-requirements/3.02-capabilities/020-UC01-add-song.md) |
+| 3.2.3 | UC03 | [Edit song](03-requirements/3.02-capabilities/030-UC03-edit-song.md) |
+| 3.2.4 | UC04 | [Manage labels](03-requirements/3.02-capabilities/040-UC04-manage-labels.md) |
 
 ## Change history
 
 | Version | Date | Status | Summary | Added | Changed | Deleted |
 |---|---|---|---|---|---|---|
+| 0.2 | 2026-12-28 | Draft | Use cases added | UC01, UC02, UC03, UC04 | Use case model | – |
 | 0.1 | 2026-12-28 | Draft | Initial skeleton: scope, system context, general requirements | IF-01, SRS.EI_001, SRS.ID_001, SRS.SP_001, SRS.EN_001, SRS.EN_002, SRS.QF_001, SRS.DC_001–SRS.DC_006, SRS.PR_001, SRS.OR_001, SRS.OR_002 | – | – |
