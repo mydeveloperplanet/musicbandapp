@@ -315,14 +315,14 @@ components:
           description: Artist; surrounding spaces are removed. Must not be blank.
           minLength: 1
           maxLength: 255
-          pattern: '\S'
+          pattern: '^[\s\S]*\S[\s\S]*$'
           example: Chic
         title:
           type: string
           description: Title; surrounding spaces are removed. Must not be blank.
           minLength: 1
           maxLength: 255
-          pattern: '\S'
+          pattern: '^[\s\S]*\S[\s\S]*$'
           example: Le Freak
         length_seconds:
           type: integer
@@ -386,7 +386,7 @@ components:
           description: Label name; surrounding spaces are removed. Must not be blank.
           minLength: 1
           maxLength: 30
-          pattern: '\S'
+          pattern: '^[\s\S]*\S[\s\S]*$'
           example: funk
 
     Label:

@@ -1,0 +1,36 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-create-song-label
+      author: musicbandapp
+      changes:
+        - createTable:
+            tableName: song_label
+            columns:
+              - column:
+                  name: song_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_song_label_song
+                    references: song(id)
+                    deleteCascade: true
+              - column:
+                  name: label_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_song_label_label
+                    references: label(id)
+        - addPrimaryKey:
+            tableName: song_label
+            columnNames: song_id, label_id
+            constraintName: pk_song_label
+        - createIndex:
+            tableName: song_label
+            indexName: ix_song_label_label_id
+            columns:
+              - column:
+                  name: label_id
+      rollback:
+        - dropTable:
+            tableName: song_label

@@ -1,0 +1,10 @@
+# Local development database, started automatically by spring-boot-docker-compose.
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: musicbandapp
+      POSTGRES_USER: musicbandapp
+      POSTGRES_PASSWORD: musicbandapp
+    ports:
+      - "5432"
