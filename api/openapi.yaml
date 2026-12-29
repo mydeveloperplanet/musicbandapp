@@ -1,0 +1,452 @@
+openapi: 3.1.0
+info:
+  title: Music Band App API
+  description: |
+    REST API (IF-02) between the Music Band App frontend (SIC_001) and backend (SIC_002).
+    Manages the repertoire of songs and the labels that characterize them.
+
+    The API is public within the band's installation: there is no authentication (SRS.SP_001).
+    Concurrent changes are not detected; the last stored change wins (SDD.DD_007).
+
+    Text input is trimmed of surrounding spaces by the server. Uniqueness checks
+    (song artist + title, label name) ignore upper/lower case and surrounding spaces.
+  version: 1.0.0
+  contact:
+    name: Music Band App team
+    url: https://mydeveloperplanet.com
+  x-api-id: 3f6b2c1e-8d4a-4f7b-9c2e-5a1d0e7b4c93
+  x-audience: component-internal
+servers:
+  - url: /api
+security: []
+tags:
+  - name: songs
+    description: Songs in the repertoire with their labels.
+  - name: labels
+    description: Labels that can be assigned to songs.
+
+paths:
+  /songs:
+    get:
+      tags: [songs]
+      operationId: listSongs
+      summary: List all songs
+      description: |
+        Returns all songs in the repertoire, sorted by title and then by artist, ignoring
+        upper/lower case. The labels of each song are sorted alphabetically. An empty
+        repertoire returns an empty list.
+
+        Implements UC02, SRS.UC02_001, SRS.UC02_002, SRS.UC02_003, SRS.UC02_004.
+      responses:
+        '200':
+          description: All songs in the repertoire.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SongList'
+        default:
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      tags: [songs]
+      operationId: createSong
+      summary: Add a song
+      description: |
+        Adds a song with optional existing labels to the repertoire.
+
+        Implements UC01, SRS.UC01_001, SRS.UC01_002, SRS.UC01_003, SRS.UC01_004, SRS.UC01_006.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SongRequest'
+      responses:
+        '201':
+          description: Song created.
+          headers:
+            Location:
+              $ref: '#/components/headers/Location'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Song'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        default:
+          $ref: '#/components/responses/InternalServerError'
+
+  /songs/{song_id}:
+    parameters:
+      - $ref: '#/components/parameters/SongId'
+    get:
+      tags: [songs]
+      operationId: getSong
+      summary: Get a song
+      description: |
+        Returns a single song with its labels, e.g. to show it for editing.
+
+        Implements UC03 (step A.2).
+      responses:
+        '200':
+          description: The song.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Song'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/responses/InternalServerError'
+    put:
+      tags: [songs]
+      operationId: updateSong
+      summary: Edit a song
+      description: |
+        Replaces the artist, title, length and labels of a song. Labels of other songs
+        are not changed.
+
+        Implements UC03, SRS.UC03_001, SRS.UC03_002, SRS.UC03_003, SRS.UC03_004, SRS.UC03_006.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SongRequest'
+      responses:
+        '200':
+          description: Song updated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Song'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        default:
+          $ref: '#/components/responses/InternalServerError'
+    delete:
+      tags: [songs]
+      operationId: deleteSong
+      summary: Delete a song
+      description: |
+        Deletes a song and its label assignments. The labels themselves are kept.
+
+        Not traced to an SRS requirement (added on request; SRS update pending).
+      responses:
+        '204':
+          description: Song deleted.
+        '404':
+          $ref: '#/components/responses/NotFound'
+        default:
+          $ref: '#/components/responses/InternalServerError'
+
+  /labels:
+    get:
+      tags: [labels]
+      operationId: listLabels
+      summary: List all labels
+      description: |
+        Returns all labels sorted alphabetically, ignoring upper/lower case.
+
+        Implements UC04, SRS.UC04_001, SRS.UC01_002, SRS.UC03_002.
+      responses:
+        '200':
+          description: All labels.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LabelList'
+        default:
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      tags: [labels]
+      operationId: createLabel
+      summary: Create a label
+      description: |
+        Creates a label. A name equal to an existing label name, ignoring upper/lower case
+        and surrounding spaces, is rejected.
+
+        Implements UC04, SRS.UC04_002, SRS.UC04_003.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LabelRequest'
+      responses:
+        '201':
+          description: Label created.
+          headers:
+            Location:
+              $ref: '#/components/headers/Location'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Label'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        default:
+          $ref: '#/components/responses/InternalServerError'
+
+  /labels/{label_id}:
+    parameters:
+      - $ref: '#/components/parameters/LabelId'
+    put:
+      tags: [labels]
+      operationId: updateLabel
+      summary: Rename a label
+      description: |
+        Renames a label; the new name applies to all songs using the label. A name equal to
+        another label's name, ignoring upper/lower case and surrounding spaces, is rejected.
+
+        Implements UC04, SRS.UC04_003, SRS.UC04_004.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LabelRequest'
+      responses:
+        '200':
+          description: Label renamed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Label'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        default:
+          $ref: '#/components/responses/InternalServerError'
+    delete:
+      tags: [labels]
+      operationId: deleteLabel
+      summary: Delete an unused label
+      description: |
+        Deletes a label that no song uses. A label in use is refused with 409 and left unchanged.
+        Confirmation is handled by the client before calling this operation.
+
+        Implements UC04, SRS.UC04_005, SRS.UC04_006.
+      responses:
+        '204':
+          description: Label deleted.
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        default:
+          $ref: '#/components/responses/InternalServerError'
+
+components:
+  parameters:
+    SongId:
+      name: song_id
+      in: path
+      required: true
+      description: Identifier of the song.
+      schema:
+        type: string
+        format: uuid
+    LabelId:
+      name: label_id
+      in: path
+      required: true
+      description: Identifier of the label.
+      schema:
+        type: string
+        format: uuid
+
+  headers:
+    Location:
+      description: URI of the created resource.
+      schema:
+        type: string
+        format: uri-reference
+
+  responses:
+    BadRequest:
+      description: |
+        The request is invalid (malformed JSON, constraint violation, or a referenced label
+        that does not exist). Nothing is stored. Field errors are listed in `errors`.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ValidationProblem'
+    NotFound:
+      description: The resource does not exist.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetail'
+    Conflict:
+      description: |
+        The request conflicts with the current state: a duplicate song or label name, or a
+        label that is still in use. Nothing is changed.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetail'
+    InternalServerError:
+      description: Unexpected error. Nothing is changed.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetail'
+
+  schemas:
+    SongRequest:
+      type: object
+      description: Data of a song to add or replace.
+      additionalProperties: false
+      required: [artist, title, length_seconds]
+      properties:
+        artist:
+          type: string
+          description: Artist; surrounding spaces are removed. Must not be blank.
+          minLength: 1
+          maxLength: 255
+          pattern: '\S'
+          example: Chic
+        title:
+          type: string
+          description: Title; surrounding spaces are removed. Must not be blank.
+          minLength: 1
+          maxLength: 255
+          pattern: '\S'
+          example: Le Freak
+        length_seconds:
+          type: integer
+          format: int32
+          description: Length of the song in whole seconds (shown as m:ss, max 59:59).
+          minimum: 1
+          maximum: 3599
+          example: 328
+        label_ids:
+          type: array
+          description: Identifiers of existing labels to assign to the song. Empty for no labels.
+          uniqueItems: true
+          maxItems: 100
+          default: []
+          items:
+            type: string
+            format: uuid
+
+    Song:
+      type: object
+      description: A song in the repertoire.
+      required: [id, artist, title, length_seconds, labels]
+      properties:
+        id:
+          type: string
+          format: uuid
+        artist:
+          type: string
+          example: Chic
+        title:
+          type: string
+          example: Le Freak
+        length_seconds:
+          type: integer
+          format: int32
+          example: 328
+        labels:
+          type: array
+          description: Labels of the song, sorted alphabetically.
+          items:
+            $ref: '#/components/schemas/Label'
+
+    SongList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          description: Songs sorted by title, then artist, ignoring upper/lower case.
+          items:
+            $ref: '#/components/schemas/Song'
+
+    LabelRequest:
+      type: object
+      description: Data of a label to create or rename.
+      additionalProperties: false
+      required: [name]
+      properties:
+        name:
+          type: string
+          description: Label name; surrounding spaces are removed. Must not be blank.
+          minLength: 1
+          maxLength: 30
+          pattern: '\S'
+          example: funk
+
+    Label:
+      type: object
+      required: [id, name]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          example: funk
+
+    LabelList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          description: Labels sorted alphabetically, ignoring upper/lower case.
+          items:
+            $ref: '#/components/schemas/Label'
+
+    ProblemDetail:
+      type: object
+      description: Problem details (RFC 9457).
+      properties:
+        type:
+          type: string
+          format: uri-reference
+        title:
+          type: string
+        status:
+          type: integer
+          format: int32
+        detail:
+          type: string
+        instance:
+          type: string
+          format: uri-reference
+
+    ValidationProblem:
+      description: Problem details with a list of field errors.
+      allOf:
+        - $ref: '#/components/schemas/ProblemDetail'
+        - type: object
+          properties:
+            errors:
+              type: array
+              items:
+                $ref: '#/components/schemas/FieldError'
+
+    FieldError:
+      type: object
+      required: [field, message]
+      properties:
+        field:
+          type: string
+          description: Name of the invalid request property, e.g. `artist` or `label_ids`.
+          example: artist
+        message:
+          type: string
+          example: Artist is required
