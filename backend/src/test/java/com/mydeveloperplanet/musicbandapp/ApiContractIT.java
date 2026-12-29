@@ -23,13 +23,13 @@ import org.springframework.test.web.servlet.assertj.MvcTestResult;
 @SpringBootTest
 @AutoConfigureMockMvc
 @Import(TestcontainersConfiguration.class)
-class ApiContractTest {
+class ApiContractIT {
 
     private final MockMvcTester mvc;
     private final JdbcClient jdbcClient;
 
     @Autowired
-    ApiContractTest(MockMvcTester mvc, JdbcClient jdbcClient) {
+    ApiContractIT(MockMvcTester mvc, JdbcClient jdbcClient) {
         this.mvc = mvc;
         this.jdbcClient = jdbcClient;
     }

@@ -22,13 +22,13 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 @JdbcTest
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
 @Import({TestcontainersConfiguration.class, LabelRepository.class})
-class LabelRepositoryTest {
+class LabelRepositoryIT {
 
     private final LabelRepository repository;
     private final JdbcClient jdbcClient;
 
     @Autowired
-    LabelRepositoryTest(LabelRepository repository, JdbcClient jdbcClient) {
+    LabelRepositoryIT(LabelRepository repository, JdbcClient jdbcClient) {
         this.repository = repository;
         this.jdbcClient = jdbcClient;
     }

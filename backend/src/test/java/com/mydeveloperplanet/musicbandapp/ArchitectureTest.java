@@ -53,8 +53,8 @@ class ArchitectureTest {
                         .loggersShouldFollowConventions(Logger.class, "logger", List.of(PRIVATE, FINAL)))
                 .test(test -> test
                         .junit(junit -> junit
-                                .classesShouldEndWithTest()
-                                .classesShouldBePackagePrivate(ClassCriteria.nameMatching(".*Test"))
+                                .classesShouldMatch(".+(Test|IT)")
+                                .classesShouldBePackagePrivate(ClassCriteria.nameMatching(".*(Test|IT)"))
                                 .classesShouldNotBeAnnotatedWithDisabled()
                                 .methodsShouldBePackagePrivate()
                                 .methodsShouldNotBeAnnotatedWithDisabled()

@@ -24,13 +24,13 @@ import org.springframework.dao.DuplicateKeyException;
 @JdbcTest
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
 @Import({TestcontainersConfiguration.class, SongRepository.class, LabelRepository.class})
-class SongRepositoryTest {
+class SongRepositoryIT {
 
     private final SongRepository repository;
     private final LabelRepository labelRepository;
 
     @Autowired
-    SongRepositoryTest(SongRepository repository, LabelRepository labelRepository) {
+    SongRepositoryIT(SongRepository repository, LabelRepository labelRepository) {
         this.repository = repository;
         this.labelRepository = labelRepository;
     }

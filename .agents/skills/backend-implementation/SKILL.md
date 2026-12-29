@@ -63,8 +63,8 @@ Rules:
 
 Follow `references/testing.md`.
 
-- Unit tests for controllers (mapping/error handling), services and domain logic: JUnit 5 + Mockito + AssertJ.
-- Integration tests with Testcontainers PostgreSQL (`@ServiceConnection`) for repositories and the full HTTP contract (happy path, validation errors, not found, conflicts, problem+json shape).
+- Unit tests (`*Test`, run by surefire) for controllers (mapping/error handling), services and domain logic: JUnit 5 + Mockito + AssertJ.
+- Integration tests (`*IT`, run by failsafe) with Testcontainers PostgreSQL (`@ServiceConnection`) for repositories and the full HTTP contract (happy path, validation errors, not found, conflicts, problem+json shape).
 - AssertJ only — no JUnit `assertEquals`/`assertTrue`, no Hamcrest.
 
 ## Phase 5 — Verification loop
@@ -73,7 +73,7 @@ Run and iterate until everything is green:
 
 1. `./mvnw -pl backend verify` — compile, unit tests, integration tests, Taikai.
 2. **Taikai failures:** fix the production/test code. **Never** modify, disable, `@Disabled`, exclude or delete Taikai tests or their rules.
-3. Run PIT (`./mvnw -pl backend test-compile org.pitest:pitest-maven:mutationCoverage`, or the goal bound in the user's config). Inspect surviving mutants in `backend/target/pit-reports` and add/strengthen tests to kill them. **Never** add exclusions, lower thresholds or alter the PIT config. Report equivalent mutants that cannot be killed, with reasoning.
+3. Run PIT (`./mvnw -pl backend test-compile org.pitest:pitest-maven:mutationCoverage`, or the goal bound in the user's config). PIT runs only `*Test` classes (`*IT` are excluded). Inspect surviving mutants in `backend/target/pit-reports` and add/strengthen `*Test` classes to kill them. **Never** add exclusions, lower thresholds or alter the PIT config. Report equivalent mutants that cannot be killed, with reasoning.
 4. Verify the implementation matches `api/openapi.yaml` (paths, status codes, schemas, headers).
 
 ## Phase 6 — Report

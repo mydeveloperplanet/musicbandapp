@@ -9,7 +9,7 @@ import org.springframework.context.annotation.Import;
 
 @SpringBootTest
 @Import(TestcontainersConfiguration.class)
-class MusicBandApplicationTest {
+class MusicBandApplicationIT {
 
 	@Test
 	void contextLoads(ApplicationContext context) {

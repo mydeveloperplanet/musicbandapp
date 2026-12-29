@@ -131,6 +131,19 @@
       </plugin>
 
       <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-failsafe-plugin</artifactId>
+        <executions>
+          <execution>
+            <goals>
+              <goal>integration-test</goal>
+              <goal>verify</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+
+      <plugin>
         <groupId>org.pitest</groupId>
         <artifactId>pitest-maven</artifactId>
         <version>${pitest-maven.version}</version>
@@ -146,8 +159,12 @@
           <excludedClasses>
             <excludedClass>com.mydeveloperplanet.musicbandapp.controller.dto.*</excludedClass>
             <excludedClass>com.mydeveloperplanet.musicbandapp.controller.api.*</excludedClass>
+            <!-- JdbcClient repositories are verified by the *IT integration tests against PostgreSQL. -->
+            <excludedClass>com.mydeveloperplanet.musicbandapp.repository.*</excludedClass>
           </excludedClasses>
           <excludedTestClasses>
+            <!-- Integration tests (Testcontainers) are run by failsafe, not used to kill mutants. -->
+            <excludedTestClass>com.mydeveloperplanet.musicbandapp.**.*IT</excludedTestClass>
           </excludedTestClasses>
           <avoidCallsTo>
             <!-- PIT replaces its default list, so retain the defaults alongside the SLF4J exclusion. -->

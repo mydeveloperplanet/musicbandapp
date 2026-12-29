@@ -48,6 +48,25 @@ spring:
 </dependency>
 ```
 
+## Failsafe (runs `*IT` integration tests in `verify`)
+
+```xml
+<plugin>
+  <groupId>org.apache.maven.plugins</groupId>
+  <artifactId>maven-failsafe-plugin</artifactId>
+  <executions>
+    <execution>
+      <goals>
+        <goal>integration-test</goal>
+        <goal>verify</goal>
+      </goals>
+    </execution>
+  </executions>
+</plugin>
+```
+
+Version is managed by the Spring Boot parent.
+
 ## AssertJ / Mockito / JUnit
 
 Provided transitively by the Spring Boot test starters (`spring-boot-starter-*-test`). Do not add them separately.

@@ -3,7 +3,8 @@
 ## General
 
 - JUnit 5, Mockito, **AssertJ only** (`org.assertj.core.api.Assertions.*`). No JUnit assertions, no Hamcrest.
-- Naming: `<ClassUnderTest>Test` (unit), `<ClassUnderTest>IT` (integration, run by failsafe/verify) — unless Taikai rules dictate otherwise; Taikai wins.
+- Naming: `<ClassUnderTest>Test` for unit tests and mock-based slices (`@WebMvcTest` with `@MockitoBean`), run by surefire. `<ClassUnderTest>IT` for every test that needs PostgreSQL/Testcontainers (`@JdbcTest`, `@SpringBootTest`), run by failsafe in `verify`. Unless the Taikai rules dictate otherwise; Taikai wins — never change the Taikai rules to fit the naming.
+- PIT excludes `*IT` classes, so mutants must be killed by `*Test` classes. Code that only `*IT` tests can meaningfully verify (the `JdbcClient` repositories) is excluded from mutation by the user's PIT config; do not mock `JdbcClient` to chase those mutants.
 - Test method names describe behavior: `shouldReturn404WhenBandDoesNotExist`.
 - Given / when / then structure. One behavior per test. Use `@ParameterizedTest` for boundary values.
 - Tests must kill mutants: assert exact values, all relevant fields, boundaries (`<` vs `<=`), and that collaborators are (not) called (`verify`, `verifyNoInteractions`).
