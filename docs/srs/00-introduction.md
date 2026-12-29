@@ -5,8 +5,8 @@
 | Document | SRS-MBA |
 | Standard | J-STD-016-1995, Annex F.2.4 |
 | Status | Draft |
-| Version | 0.3 |
-| Date | 2026-12-28 |
+| Version | 0.4 |
+| Date | 2026-12-29 |
 
 ## Table of contents
 
@@ -39,6 +39,7 @@
 
 | Version | Date | Status | Summary |
 |---|---|---|---|
+| 0.4 | 2026-12-29 | Draft | SRS.PR_001 lowered to 2 simultaneous users; surrounding spaces ignored in uniqueness rules (UC01_004, UC03_004, UC04_003) |
 | 0.3 | 2026-12-28 | Draft | Use case requirements added |
 | 0.2 | 2026-12-28 | Draft | Use cases added |
 | 0.1 | 2026-12-28 | Draft | Initial skeleton: scope, system context, general requirements |

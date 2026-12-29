@@ -5,9 +5,9 @@
 | Document | SDD-MBA |
 | Standard | J-STD-016-1995, Annex G.2.4 |
 | Status | Draft |
-| Version | 0.2 |
-| Date | 2026-12-28 |
-| Based on | SRS-MBA version 0.3 |
+| Version | 0.3 |
+| Date | 2026-12-29 |
+| Based on | SRS-MBA version 0.4 |
 
 ## Table of contents
 
@@ -32,5 +32,6 @@
 
 | Version | Date | Status | Summary |
 |---|---|---|---|
+| 0.3 | 2026-12-29 | Draft | Aligned with SRS 0.4; no design changes |
 | 0.2 | 2026-12-28 | Draft | API contract decisions (former DD_005–DD_010) moved to the OpenAPI specification; DDs renumbered |
 | 0.1 | 2026-12-28 | Draft | Initial version based on SRS 0.3 |

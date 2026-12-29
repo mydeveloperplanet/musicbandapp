@@ -38,7 +38,7 @@ A.6.a.3. The band member corrects the input and continues with A.3.
 
 ### C – Duplicate song
 
-A.6.b.1. The system finds that another song with the same artist and title, ignoring upper/lower case, already exists.
+A.6.b.1. The system finds that another song with the same artist and title, ignoring upper/lower case and surrounding spaces, already exists.
 
 A.6.b.2. The system shows that the song already exists and stores nothing.
 
@@ -80,7 +80,7 @@ When the changed input is invalid or a selected label no longer exists, the syst
 
 #### SRS.UC03_004 - Reject duplicate song on edit
 
-The system shall reject changes that give a song the same artist and title, ignoring upper/lower case, as another song in the repertoire, show that the song already exists and leave the song unchanged.
+The system shall reject changes that give a song the same artist and title, ignoring upper/lower case and surrounding spaces, as another song in the repertoire, show that the song already exists and leave the song unchanged.
 
 <u>Rationale:</u> A song must occur only once in the repertoire.
 

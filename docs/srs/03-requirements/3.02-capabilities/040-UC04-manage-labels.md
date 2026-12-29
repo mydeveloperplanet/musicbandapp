@@ -26,7 +26,7 @@
 1. The band member chooses to manage labels.
 2. The system shows all existing labels.
 3. The band member chooses to create a label, enters its name and saves.
-4. The system verifies that no label with the same name, ignoring upper/lower case, exists.
+4. The system verifies that no label with the same name, ignoring upper/lower case and surrounding spaces, exists.
 5. The system stores the label and shows the list of labels including the new label.
 
 ### C – Rename label
@@ -34,7 +34,7 @@
 1. The band member chooses to manage labels.
 2. The system shows all existing labels.
 3. The band member chooses to rename a label, enters the new name and saves.
-4. The system verifies that no other label with the same name, ignoring upper/lower case, exists.
+4. The system verifies that no other label with the same name, ignoring upper/lower case and surrounding spaces, exists.
 5. The system stores the new name, which applies to all songs using the label, and shows the list of labels.
 
 ### D – Delete label
@@ -53,7 +53,7 @@
 
 Also applies to C.4.
 
-B.4.1. The system finds that a label with the same name, ignoring upper/lower case, already exists.
+B.4.1. The system finds that a label with the same name, ignoring upper/lower case and surrounding spaces, already exists.
 
 B.4.2. The system shows that the label already exists and stores nothing.
 
@@ -99,7 +99,7 @@ The system shall enable the band member to create a label.
 
 #### SRS.UC04_003 - Unique label names
 
-The system shall treat label names that differ only in upper/lower case as the same label and reject creating or renaming a label to a name that another label already has, showing that the label already exists and storing nothing.
+The system shall treat label names that differ only in upper/lower case or surrounding spaces as the same label and reject creating or renaming a label to a name that another label already has, showing that the label already exists and storing nothing.
 
 <u>Rationale:</u> Each label must have one spelling, so songs are characterized consistently.
 

@@ -2,7 +2,7 @@
 
 ## 1.1 Identification
 
-This STD applies to the Music Band App (MBA), as specified in SRS-MBA version 0.3.
+This STD applies to the Music Band App (MBA), as specified in SRS-MBA version 0.4.
 
 ## 1.2 System overview
 

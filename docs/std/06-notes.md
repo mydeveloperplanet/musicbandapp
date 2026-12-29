@@ -14,7 +14,6 @@
 | Boundary value analysis | Testing the boundary of an equivalence class and the values directly next to it. |
 | Right paths / fault paths | The valid path and one invalid situation per test case for each defined error handling. |
 | CRUD | Create, Read, Update, Delete of an entity across functions. |
-| Load profile | Realistic load expressed in users and transactions. |
 
 ## Acronyms
 
@@ -25,7 +24,6 @@
 | DCyT | Data Cycle Test |
 | DTT | Decision Table Test |
 | MC/DC | Modified condition/decision coverage |
-| RLT | Real Life Test |
 | SEM | Semantic Test |
 | STD | Software Test Description |
 | SYN | Syntactic Test |
