@@ -6,7 +6,11 @@ This STD applies to <system name> (<abbr>), version <x.y>, as specified in SRS-<
 
 ## 1.2 System overview
 
-See [SRS 1.2 System overview](../srs/01-scope.md).
+<2–4 sentences: purpose of the system and the software. No history, organisations or sites.>
+
+The system context and actors are specified in the [SRS](../srs/00-introduction.md):
+
+![System context diagram](../srs/diagrams/context-diagram.svg)
 
 ## 1.3 Document overview
 
