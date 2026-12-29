@@ -30,7 +30,11 @@ Supporting files (read them when indicated):
    describe a test, e.g. interfaces (4.3) or flows (4.2) needed for actions and expected results.
    Never test the design itself.
 3. Answers the user gives in the conversation.
-
+4. Example domain data the user provides (e.g. a set list, product catalogue, customer list):
+   the source for concrete test data. Before phase 2, ask the user for such example data when
+   none is available. Take test data values from it and ask for missing facts (e.g. artists,
+   authors) instead of inventing them; values that only need to be plausible (e.g. durations)
+   may be chosen and are marked as example values in clause 3.
 **Never read the source code.** Never invent behaviour: anything unclear, contradictory or
 missing is asked in the conversation and left out of the STD until answered. Never add open
 issues to the STD. Do not repeat SRS text verbatim: short descriptions summarise, tests refer to

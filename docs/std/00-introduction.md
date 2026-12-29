@@ -42,5 +42,5 @@
 
 | Version | Date | Status | Summary |
 |---|---|---|---|
-| 0.2 | 2026-12-29 | Draft | Based on SRS 0.4 (PR_001 now via Use Case Test); test preparations, tests T01–T09 and traceability added |
+| 0.2 | 2026-12-29 | Draft | Based on SRS 0.4 (PR_001 now via Use Case Test); test preparations (data set based on the band's set list), tests T01–T09 and traceability added |
 | 0.1 | 2026-12-29 | Draft | Test analysis |

@@ -60,81 +60,81 @@ System started with DS-1 (3.3). Test cases are executed in order.
 
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
-| 1 | Choose to manage labels. | Labels in this order: Ballad, Encore, rock, Unused. | SRS.UC04_001 |
+| 1 | Choose to manage labels. | Labels in this order: Disco, funk, Medley, Toegift. | SRS.UC04_001 |
 
 ##### STD.T06-TC02 - Create label
 
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
-| 1 | Create label Live, save. | List: Ballad, Encore, Live, rock, Unused. | SRS.UC04_002, SRS.UC04_003 |
-| 2 | Choose to add a song. | Live is among the offered labels. Cancel. | SRS.UC04_002 |
+| 1 | Create label Nederlandstalig, save. | List: Disco, funk, Medley, Nederlandstalig, Toegift. | SRS.UC04_002, SRS.UC04_003 |
+| 2 | Add De Dijk / Dansen op de vulkaan / 4:05 with label Nederlandstalig, save. | Nederlandstalig was offered; the song is listed with label Nederlandstalig. | SRS.UC04_002 |
 
 ##### STD.T06-TC03 - Create duplicate, case difference
 
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
-| 1 | Create label ROCK, save. | System shows that the label already exists; list unchanged (5 labels). | SRS.UC04_003 |
+| 1 | Create label FUNK, save. | System shows that the label already exists; list unchanged (5 labels). | SRS.UC04_003 |
 
 ##### STD.T06-TC04 - Create duplicate, surrounding spaces
 
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
-| 1 | Create label `"  Ballad "`, save. | System shows that the label already exists; list unchanged (5 labels). | SRS.UC04_003 |
+| 1 | Create label `"  Disco "`, save. | System shows that the label already exists; list unchanged (5 labels). | SRS.UC04_003 |
 
 ##### STD.T06-TC05 - Cancel create and rename
 
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
-| 1 | Choose to create a label, enter Acoustic, cancel. | List shown, unchanged; no Acoustic. | SRS.UC04_007 |
-| 2 | Choose to rename Unused, enter Spare, cancel. | List shown; Unused still present, no Spare. | SRS.UC04_007 |
+| 1 | Choose to create a label, enter Live, cancel. | List shown, unchanged; no Live. | SRS.UC04_007 |
+| 2 | Choose to rename Medley, enter Medleys, cancel. | List shown; Medley still present, no Medleys. | SRS.UC04_007 |
 
 ##### STD.T06-TC06 - Rename to own name in other case
 
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
-| 1 | Rename rock to Rock, save. | List: Ballad, Encore, Live, Rock, Unused. | SRS.UC04_003, SRS.UC04_004 |
-| 2 | Open the song list. | Bohemian Rhapsody shows Ballad, Rock. | SRS.UC04_004 |
+| 1 | Rename funk to Funk, save. | List: Disco, Funk, Medley, Nederlandstalig, Toegift. | SRS.UC04_003, SRS.UC04_004 |
+| 2 | Open the song list. | Uptown Funk shows Disco, Funk. | SRS.UC04_004 |
 
 ##### STD.T06-TC07 - Rename to name of another label
 
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
-| 1 | Rename Encore to `" rock"`, save. | System shows that the label already exists; Encore and Rock both unchanged. | SRS.UC04_003 |
+| 1 | Rename Toegift to `" funk"`, save. | System shows that the label already exists; Toegift and Funk both unchanged. | SRS.UC04_003 |
 
 ##### STD.T06-TC08 - Rename applies to all songs
 
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
-| 1 | Rename Encore to Finale, save. | List: Ballad, Finale, Live, Rock, Unused. | SRS.UC04_004 |
-| 2 | Open the song list. | dancing queen: Finale. Yesterday (Ray Charles): Ballad, Finale. No song shows Encore. | SRS.UC04_004 |
+| 1 | Rename Toegift to Encore, save. | List: Disco, Encore, Funk, Medley, Nederlandstalig. | SRS.UC04_004 |
+| 2 | Open the song list. | le freak: Encore. I Will Survive (The Hermes House Band): Disco, Encore. No song shows Toegift. | SRS.UC04_004 |
 
 ##### STD.T06-TC09 - Deletion not confirmed
 
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
-| 1 | Choose to delete Unused. | System asks for confirmation. | SRS.UC04_005 |
-| 2 | Do not confirm. | List shown; Unused still present. | SRS.UC04_007 |
-| 3 | Choose to delete Ballad, do not confirm. | List shown; Ballad still present; songs keep Ballad. | SRS.UC04_007 |
+| 1 | Choose to delete Medley. | System asks for confirmation. | SRS.UC04_005 |
+| 2 | Do not confirm. | List shown; Medley still present. | SRS.UC04_007 |
+| 3 | Choose to delete Disco, do not confirm. | List shown; Disco still present; songs keep Disco. | SRS.UC04_007 |
 
 ##### STD.T06-TC10 - Delete label in use
 
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
-| 1 | Choose to delete Ballad, confirm. | System shows that the label is in use; Ballad still present. | SRS.UC04_006 |
-| 2 | Open the song list. | Bohemian Rhapsody, Yesterday (The Beatles) and Yesterday (Ray Charles) still show Ballad. | SRS.UC04_006 |
+| 1 | Choose to delete Disco, confirm. | System shows that the label is in use; Disco still present. | SRS.UC04_006 |
+| 2 | Open the song list. | Uptown Funk, I Will Survive (Gloria Gaynor) and I Will Survive (The Hermes House Band) still show Disco. | SRS.UC04_006 |
 
 ##### STD.T06-TC11 - Delete unused label
 
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
-| 1 | Choose to delete Unused, confirm. | List: Ballad, Finale, Live, Rock. | SRS.UC04_005 |
-| 2 | Choose to add a song. | Unused is not offered. Cancel. | SRS.UC04_005 |
+| 1 | Choose to delete Medley, confirm. | List: Disco, Encore, Funk, Nederlandstalig. | SRS.UC04_005 |
+| 2 | Choose to add a song. | Medley is not offered. Cancel. | SRS.UC04_005 |
 
 ##### STD.T06-TC12 - Persistence after reload and restart
 
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
-| 1 | Reload the browser page; open labels and song list. | Labels: Ballad, Finale, Live, Rock. Songs as in DS-1 with Encore replaced by Finale and rock by Rock. | SRS.ID_001 |
+| 1 | Reload the browser page; open labels and song list. | Labels: Disco, Encore, Funk, Nederlandstalig. Songs as in DS-1 with Toegift replaced by Encore and funk by Funk, plus Dansen op de vulkaan (De Dijk) with Nederlandstalig. | SRS.ID_001 |
 | 2 | Run `docker compose down` followed by `docker compose up -d` (volumes kept). | System is available again. | – |
 | 3 | Open labels and song list. | Same labels and songs as in step 1. | SRS.ID_001 |
 

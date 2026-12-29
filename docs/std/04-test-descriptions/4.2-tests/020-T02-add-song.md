@@ -48,35 +48,35 @@ executed in order.
 |---|---|---|---|
 | 1 | Open the Music Band App in a fresh private browser window. | Song list is shown directly; no login page or credential prompt. | SRS.SP_001 |
 | 2 | Choose to add a song. | Form asks for artist, title, length and optionally labels. | SRS.UC01_001 |
-| 3 | Enter Deep Purple / Smoke on the Water / 5:40, select no labels, save. | Save is confirmed; song list shows Smoke on the Water (Deep Purple, 5:40) without labels, between dancing queen and Yesterday. | SRS.UC01_001, SRS.UC01_006 |
+| 3 | Enter Kool & the Gang / Fresh / 3:20, select no labels, save. | Save is confirmed; song list shows Fresh (Kool & the Gang, 3:20) without labels, first in the list, before I Will Survive (Gloria Gaynor). | SRS.UC01_001, SRS.UC01_006 |
 
 ##### STD.T02-TC02 - Add song with several labels
 
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
-| 1 | Choose to add a song. | Labels offered: Ballad, Encore, rock, Unused. | SRS.UC01_002 |
-| 2 | Enter Adele / Hello / 4:55, select Ballad and Encore, save. | Save is confirmed; list shows Hello (Adele, 4:55) with labels Ballad, Encore. | SRS.UC01_002, SRS.UC01_006 |
+| 1 | Choose to add a song. | Labels offered: Disco, funk, Medley, Toegift. | SRS.UC01_002 |
+| 2 | Enter Sister Sledge / We Are Family / 3:37, select Disco and Toegift, save. | Save is confirmed; list shows We Are Family (Sister Sledge, 3:37) with labels Disco, Toegift. | SRS.UC01_002, SRS.UC01_006 |
 
 ##### STD.T02-TC03 - Add song with one label
 
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
-| 1 | Add Nirvana / Lithium / 4:17 with label rock, save. | Save is confirmed; list shows Lithium (Nirvana, 4:17) with label rock. | SRS.UC01_002, SRS.UC01_006 |
+| 1 | Add Pharrell Williams / Daft Punk / Nile Rodgers / Get Lucky / 4:08 with label funk, save. | Save is confirmed; list shows Get Lucky (Pharrell Williams / Daft Punk / Nile Rodgers, 4:08) with label funk. | SRS.UC01_002, SRS.UC01_006 |
 
 ##### STD.T02-TC04 - Cancel after entering details
 
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
-| 1 | Choose to add a song, enter Muse / Uprising / 5:04. | Values are in the form. | – |
-| 2 | Cancel. | Song list is shown; Uprising is not in it; 8 songs in total. | SRS.UC01_005 |
+| 1 | Choose to add a song, enter Irene Cara / Fame / 3:30. | Values are in the form. | – |
+| 2 | Cancel. | Song list is shown; Fame is not in it; 8 songs in total. | SRS.UC01_005 |
 
 ##### STD.T02-TC05 - Cancel after selecting labels
 
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
-| 1 | Choose to add a song, enter Muse / Uprising / 5:04, select rock. | Values and label are in the form. | – |
-| 2 | Cancel. | Song list is shown; Uprising is not in it; 8 songs in total. | SRS.UC01_005 |
-| 3 | Reload the page. | Still 8 songs; Uprising is absent. | SRS.UC01_005 |
+| 1 | Choose to add a song, enter Irene Cara / Fame / 3:30, select Toegift. | Values and label are in the form. | – |
+| 2 | Cancel. | Song list is shown; Fame is not in it; 8 songs in total. | SRS.UC01_005 |
+| 3 | Reload the page. | Still 8 songs; Fame is absent. | SRS.UC01_005 |
 
 #### Evaluation criteria
 

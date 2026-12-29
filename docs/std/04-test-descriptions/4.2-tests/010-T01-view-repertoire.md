@@ -50,17 +50,17 @@ System started (3.2). TC01 and TC02 start from DS-0, TC03 from DS-1.
 
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
-| 1 | Add song Toto / Africa / 4:55 without labels. | Song is stored. | – |
-| 2 | Open the song list. | One row: Toto, Africa, 4:55, no labels. The "no songs" message is not shown. | SRS.UC02_001, SRS.UC02_004 |
+| 1 | Add song Bruno Mars / Treasure / 2:58 without labels. | Song is stored. | – |
+| 2 | Open the song list. | One row: Bruno Mars, Treasure, 2:58, no labels. The "no songs" message is not shown. | SRS.UC02_001, SRS.UC02_004 |
 
 ##### STD.T01-TC03 - Standard repertoire
 
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
-| 1 | Open the song list. | Five songs, in this order: Africa (Toto), Bohemian Rhapsody (Queen), dancing queen (abba), Yesterday (Ray Charles), Yesterday (The Beatles). | SRS.UC02_002 |
+| 1 | Open the song list. | Five songs, in this order: I Will Survive (Gloria Gaynor), I Will Survive (The Hermes House Band), le freak (Chic), Treasure (Bruno Mars), Uptown Funk (Bruno Mars). | SRS.UC02_002 |
 | 2 | Check every row. | Each row shows artist, title and length as in DS-1. | SRS.UC02_001 |
-| 3 | Check the labels of Bohemian Rhapsody and of Yesterday (Ray Charles). | Bohemian Rhapsody: Ballad, rock. Yesterday (Ray Charles): Ballad, Encore. | SRS.UC02_003 |
-| 4 | Check the labels of Africa. | No labels are shown. | SRS.UC02_001 |
+| 3 | Check the labels of Uptown Funk and of I Will Survive (The Hermes House Band). | Uptown Funk: Disco, funk. I Will Survive (The Hermes House Band): Disco, Toegift. | SRS.UC02_003 |
+| 4 | Check the labels of Treasure. | No labels are shown. | SRS.UC02_001 |
 
 #### Evaluation criteria
 

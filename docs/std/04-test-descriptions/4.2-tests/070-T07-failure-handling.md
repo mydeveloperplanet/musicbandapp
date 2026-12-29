@@ -57,17 +57,17 @@ Compose file (3.2).
 
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
-| 1 | Choose to add a song, enter Muse / Uprising / 5:04. | – | – |
+| 1 | Choose to add a song, enter Irene Cara / Fame / 3:30. | – | – |
 | 2 | Run `docker compose stop <backend>`; save. | The app informs the band member that the song could not be stored. | SRS.OR_002 |
-| 3 | Run `docker compose start <backend>`; open the song list. | Songs of DS-1 only; Uprising absent. | SRS.OR_002 |
+| 3 | Run `docker compose start <backend>`; open the song list. | Songs of DS-1 only; Fame absent. | SRS.OR_002 |
 
 ##### STD.T07-TC04 - Store with database unavailable
 
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
-| 1 | Choose to edit Bohemian Rhapsody, set length 6:30, deselect rock. | – | – |
+| 1 | Choose to edit Uptown Funk, set length 5:00, deselect funk. | – | – |
 | 2 | Run `docker compose stop <database>`; save. | The app informs the band member that the changes could not be stored. | SRS.OR_002 |
-| 3 | Run `docker compose start <database>`; open the song list. | Bohemian Rhapsody unchanged: 5:55, Ballad, rock. | SRS.OR_002 |
+| 3 | Run `docker compose start <database>`; open the song list. | Uptown Funk unchanged: 4:30, Disco, funk. | SRS.OR_002 |
 
 #### Evaluation criteria
 

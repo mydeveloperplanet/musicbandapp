@@ -8,7 +8,7 @@
 | `03-test-preparations.md` | 3 | 3.x per test group or for all tests: hardware preparation, software preparation (build, deployment, database state), other pre-test preparations (test data sets) | 2 |
 | `04-test-descriptions/4.1-test-analysis/000-introduction.md` | 4.1 | TMap approach, techniques used, Inspection → checklist test | 1 |
 | `04-test-descriptions/4.1-test-analysis/<sort>-<characteristic>.md` | 4.1.x | One table per ISO 25010 characteristic | 1 |
-| `04-test-descriptions/4.2-tests/000-introduction.md` | 4.2 | Overview table of tests: test ID, name, technique(s), requirements covered | 2 |
+| `04-test-descriptions/4.2-tests/000-introduction.md` | 4.2 | Two or three sentences: one file per test, each starting with its test analysis; Inspection requirements in the last (checklist) test; traceability in clause 5. No overview table of the tests (the TOC in `00-introduction.md` and clause 5 already list them) | 2 |
 | `04-test-descriptions/4.2-tests/<sort>-T<nn>-<name>.md` | 4.2.x | One test: test analysis, prerequisites, test cases, evaluation criteria | 2 |
 | `04-test-descriptions/4.2-tests/<last>-T<nn>-inspection-checklist.md` | 4.2.x | Checklist test with all Inspection requirements | 2 |
 | `05-requirements-traceability.md` | 5 | A: SRS requirement → test(s) and test cases; B: test → SRS requirements | 2 |

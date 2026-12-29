@@ -60,8 +60,8 @@ Execute once per device of the matrix and record the result per device.
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
 | 1 | Open the app on the device. | Song list of DS-1 shown, fits the screen width. | SRS.EN_001, SRS.QF_001 |
-| 2 | Add song `<device>` / Test Song / 3:00 with label Ballad. | Song stored and shown; form fits the screen width. | SRS.EN_001, SRS.QF_001 |
-| 3 | Edit that song: length 3:10, remove Ballad. | Change stored and shown; form fits the screen width. | SRS.EN_001, SRS.QF_001 |
+| 2 | Add song `<device>` / Test Song / 3:00 with label Disco. | Song stored and shown; form fits the screen width. | SRS.EN_001, SRS.QF_001 |
+| 3 | Edit that song: length 3:10, remove Disco. | Change stored and shown; form fits the screen width. | SRS.EN_001, SRS.QF_001 |
 | 4 | Manage labels: create `<device>-label`, rename it to `<device>-tag`, delete it with confirmation. | Each action succeeds; dialogs and list fit the screen width. | SRS.EN_001, SRS.QF_001 |
 | 5 | On D4 only: rotate to landscape and repeat step 1. | Layout adapts; no horizontal scrolling. | SRS.QF_001 |
 

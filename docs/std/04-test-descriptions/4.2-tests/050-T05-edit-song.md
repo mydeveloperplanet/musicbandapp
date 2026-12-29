@@ -50,45 +50,45 @@ two devices), operated by two testers or by one tester alternating quickly.
 
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
-| 1 | Choose to edit Africa (Toto). | Form shows Toto, Africa, 4:55, no labels. | SRS.UC03_001 |
-| 2 | Change to TOTO / Africa (Live) / 5:10, save. | Save confirmed; list shows Africa (Live) (TOTO, 5:10). | SRS.UC03_001, SRS.UC03_006 |
+| 1 | Choose to edit Treasure (Bruno Mars). | Form shows Bruno Mars, Treasure, 2:58, no labels. | SRS.UC03_001 |
+| 2 | Change to BRUNO MARS / Treasure (Live) / 3:10, save. | Save confirmed; list shows Treasure (Live) (BRUNO MARS, 3:10). | SRS.UC03_001, SRS.UC03_006 |
 
 ##### STD.T05-TC02 - Add and remove a label
 
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
-| 1 | Edit Yesterday (The Beatles). | Form shows label Ballad selected; offered labels Ballad, Encore, rock, Unused. | SRS.UC03_001, SRS.UC03_002 |
-| 2 | Deselect Ballad, select Encore, save. | Save confirmed; Yesterday (The Beatles) shows label Encore only. | SRS.UC03_002, SRS.UC03_006 |
-| 3 | Check Bohemian Rhapsody and Yesterday (Ray Charles). | Bohemian Rhapsody: Ballad, rock. Yesterday (Ray Charles): Ballad, Encore. | SRS.UC03_002 |
+| 1 | Edit I Will Survive (Gloria Gaynor). | Form shows label Disco selected; offered labels Disco, funk, Medley, Toegift. | SRS.UC03_001, SRS.UC03_002 |
+| 2 | Deselect Disco, select Toegift, save. | Save confirmed; I Will Survive (Gloria Gaynor) shows label Toegift only. | SRS.UC03_002, SRS.UC03_006 |
+| 3 | Check Uptown Funk and I Will Survive (The Hermes House Band). | Uptown Funk: Disco, funk. I Will Survive (The Hermes House Band): Disco, Toegift. | SRS.UC03_002 |
 
 ##### STD.T05-TC03 - Remove all labels
 
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
-| 1 | Edit dancing queen (abba), deselect Encore, save. | Save confirmed; dancing queen shows no labels. | SRS.UC03_002, SRS.UC03_006 |
-| 2 | Check Yesterday (Ray Charles) and Yesterday (The Beatles). | Both still show label Encore. | SRS.UC03_002 |
+| 1 | Edit le freak (Chic), deselect Toegift, save. | Save confirmed; le freak shows no labels. | SRS.UC03_002, SRS.UC03_006 |
+| 2 | Check I Will Survive (The Hermes House Band) and I Will Survive (Gloria Gaynor). | Both still show label Toegift. | SRS.UC03_002 |
 
 ##### STD.T05-TC04 - Cancel after changing details
 
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
-| 1 | Edit Bohemian Rhapsody, change length to 6:10 and title to Bo Rhap, cancel. | Song list shown; Bohemian Rhapsody (Queen, 5:55) unchanged. | SRS.UC03_005 |
+| 1 | Edit Uptown Funk, change length to 5:00 and title to Uptown, cancel. | Song list shown; Uptown Funk (Bruno Mars, 4:30) unchanged. | SRS.UC03_005 |
 
 ##### STD.T05-TC05 - Cancel after changing labels
 
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
-| 1 | Edit Bohemian Rhapsody, deselect rock, select Unused, cancel. | Song list shown; Bohemian Rhapsody still shows Ballad, rock. | SRS.UC03_005 |
-| 2 | Reload the page. | Bohemian Rhapsody still shows Ballad, rock. | SRS.UC03_005 |
+| 1 | Edit Uptown Funk, deselect funk, select Medley, cancel. | Song list shown; Uptown Funk still shows Disco, funk. | SRS.UC03_005 |
+| 2 | Reload the page. | Uptown Funk still shows Disco, funk. | SRS.UC03_005 |
 
 ##### STD.T05-TC06 - Two band members at the same time
 
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
 | 1 | Session 1 (browser A) and session 2 (browser B) open the song list. | Both show the same songs. | SRS.PR_001 |
-| 2 | Session 1 opens edit for Bohemian Rhapsody, session 2 opens edit for dancing queen. | Both forms are shown. | SRS.PR_001 |
-| 3 | Session 1 sets length 6:00, session 2 sets title Dancing Queen; both save within a few seconds of each other. | Both saves are confirmed. | SRS.PR_001 |
-| 4 | Both sessions reload the song list. | Both show Bohemian Rhapsody 6:00 and Dancing Queen (abba). | SRS.PR_001 |
+| 2 | Session 1 opens edit for Uptown Funk, session 2 opens edit for le freak. | Both forms are shown. | SRS.PR_001 |
+| 3 | Session 1 sets length 4:45, session 2 sets title Le Freak; both save within a few seconds of each other. | Both saves are confirmed. | SRS.PR_001 |
+| 4 | Both sessions reload the song list. | Both show Uptown Funk 4:45 and Le Freak (Chic). | SRS.PR_001 |
 
 #### Evaluation criteria
 
