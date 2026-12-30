@@ -1,0 +1,38 @@
+name: musicbandapp
+services:
+  musicbandapp-app:
+    container_name: musicbandapp-app
+    image: musicbandapp:latest
+    ports:
+      - "8088:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://musicbandapp-db:5432/musicbandapp
+      SPRING_DATASOURCE_USERNAME: musicbandapp
+      SPRING_DATASOURCE_PASSWORD: musicbandapp
+    depends_on:
+      musicbandapp-db:
+        condition: service_healthy
+#    healthcheck:
+#      test: "curl -sf http://localhost:8090/actuator/health | grep UP || exit 1"
+#      interval: 3s
+#      timeout: 5s
+#      retries: 20
+#      start_period: 30s
+
+  musicbandapp-db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: musicbandapp
+      POSTGRES_USER: musicbandapp
+      POSTGRES_PASSWORD: musicbandapp
+    volumes:
+      - musicbandapp-db-data:/var/lib/postgresql
+    healthcheck:
+      test: "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"
+      interval: 3s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+volumes:
+  musicbandapp-db-data:
