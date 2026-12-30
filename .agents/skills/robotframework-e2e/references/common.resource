@@ -8,10 +8,10 @@ Resource         database.resource
 
 
 *** Variables ***
-${BASE_URL}     %{APP_BASE_URL=http://localhost:{{APP_PORT}}}
-${BROWSER}      chromium
-${HEADLESS}     ${True}
-${LOCALE}       {{LOCALE}}
+${BASE_URL}    %{APP_BASE_URL=http://localhost:{{APP_PORT}}}
+${BROWSER}     chromium
+${HEADLESS}    ${True}
+${LOCALE}      {{LOCALE}}
 
 
 *** Keywords ***

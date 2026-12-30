@@ -25,6 +25,7 @@ RUN pip3 install --no-cache-dir -r requirements.txt && \
 
 COPY tests/ ./tests/
 COPY testdata/ ./testdata/
+COPY robocop.toml ./robocop.toml
 COPY entrypoint.sh ./entrypoint.sh
 
 # Arbitrary non-root uid in the root group, so any runtime uid can read the tests, the test data

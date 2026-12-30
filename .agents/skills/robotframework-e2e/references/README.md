@@ -12,7 +12,8 @@ dependency, so the suite needs nothing on the host apart from Docker and Maven.
 .
 ├── Containerfile         # ubi-minimal + Python/Node + Robot Framework + Browser library + chromium
 ├── requirements.txt      # pinned Python dependencies
-├── entrypoint.sh         # entrypoint of the runner image (robot with fixed options)
+├── entrypoint.sh         # entrypoint of the runner image (robocop check, then robot with fixed options)
+├── robocop.toml          # Robocop lint and format rules
 ├── pom.xml               # image build (fabric8 docker-maven-plugin)
 ├── compose.yaml          # landscape the suites run against (application + PostgreSQL)
 ├── run-e2e-tests.sh      # orchestrated run (landscape + suite)
@@ -51,6 +52,22 @@ and refuses to start when they are in use. Artifacts are written to two git-igno
 
 - `robot/results`: `output.xml`, `log.html`, `report.html` and screenshots of failed tests.
 - `logs`: the output of every container of the run.
+
+## Lint
+
+The suites are linted with [Robocop](https://robocop.dev), using the rules in `robocop.toml`. Every
+run starts with `robocop check` inside the runner image, and any finding fails the run before a
+browser starts. After changing the tests, format and lint them with the pinned version from the
+runner image:
+
+```shell
+docker run --rm --user "$(id -u):0" --entrypoint robocop -v "$PWD/e2e-test:/work" -w /work {{APP_IMAGE}}-e2e:latest \
+    format --config robocop.toml tests
+docker run --rm --user "$(id -u):0" --entrypoint robocop -v "$PWD/e2e-test:/work" -w /work {{APP_IMAGE}}-e2e:latest \
+    check --config robocop.toml tests
+```
+
+Fix findings in the code. Suppress a finding (`# robocop: off=<rule>`) only with a reason next to it.
 
 ## Manual tests
 

@@ -85,6 +85,7 @@ Copy the templates from `references/` and replace the `{{...}}` placeholders:
 | `references/Containerfile` | `e2e-test/Containerfile` |
 | `references/requirements.txt` | `e2e-test/requirements.txt` |
 | `references/entrypoint.sh` | `e2e-test/entrypoint.sh` |
+| `references/robocop.toml` | `e2e-test/robocop.toml` |
 | `references/compose.yaml` | `e2e-test/compose.yaml` |
 | `references/run-e2e-tests.sh` | `e2e-test/run-e2e-tests.sh` (make executable) |
 | `references/gitignore` | `e2e-test/.gitignore` |
@@ -178,7 +179,32 @@ Record the reason in `tests/manual-test-cases.md` as well.
   (`database.resource`) only when the STD explicitly checks stored data that the UI cannot show.
 - Texts that are visible to the user come from the frontend i18n messages. Copy them exactly.
 
-### 6. Run and fix
+### 6. Lint
+
+The suites are linted with Robocop (pinned in `requirements.txt`), using the rules in
+`e2e-test/robocop.toml`. Any finding, including INFO, fails the run.
+
+After **every** change under `e2e-test/tests/`, format first and then lint:
+
+```shell
+robocop format --config e2e-test/robocop.toml e2e-test/tests
+robocop check --config e2e-test/robocop.toml e2e-test/tests
+```
+
+Use the pinned version: run these commands inside the runner image (see `e2e-test/README.md`).
+Use a local install only if it has exactly the version in `requirements.txt`.
+
+- Fix every finding in the code. Do not change `robocop.toml` to make a finding go away. If a rule
+  really does not fit the project, propose the change to the user.
+- Suppress a single finding (`# robocop: off=<rule>`) only when it cannot be fixed, and put the
+  reason on the same line.
+- The rules support the conventions of this skill. For example, `Sleep` is reported, unused keywords
+  and imports are reported, and every keyword and resource needs `[Documentation]`.
+
+At the start of every run, `entrypoint.sh` runs `robocop check` (no formatting). A finding stops the
+run before any browser starts, and there is no option to skip this check.
+
+### 7. Run and fix
 
 Tell the user to build the images, then run the suite:
 
@@ -188,7 +214,8 @@ e2e-test/run-e2e-tests.sh               # all suites
 e2e-test/run-e2e-tests.sh --include STD.T01
 ```
 
-Run the suite yourself when Docker is available, and fix the tests until they pass. A test that
+Run the suite yourself when Docker is available, and fix the tests until they pass. The run lints
+first, so lint findings appear before any test result. A test that
 fails because the application does not do what the STD says is a **finding**. Report it to the user
 and do not weaken the assertion. Results are written to `e2e-test/robot/results/` (`log.html`,
 `report.html`, and screenshots of failed tests), and container logs to `e2e-test/logs/`.
@@ -199,5 +226,6 @@ and do not weaken the assertion. Results are written to `e2e-test/robot/results/
 - [ ] Every data set the suites use exists in `testdata/` and matches the STD.
 - [ ] No `Sleep`, no hard-coded URLs (use `${BASE_URL}`), no inline locators in tests.
 - [ ] Shared keywords are in resources, and the suites read like the STD steps.
+- [ ] `robocop format` leaves nothing to change and `robocop check` reports no findings.
 - [ ] `robot --dryrun tests` passes (inside the runner image: `run-e2e-tests.sh --dryrun`).
 - [ ] The full run passes, or the remaining failures are reported to the user as findings.

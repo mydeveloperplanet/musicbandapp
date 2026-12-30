@@ -4,26 +4,28 @@ Documentation    Database reset and STD data sets.
 ...              Every test starts from a known state: all application tables are emptied and
 ...              the data set of the test (testdata/ds-<n>-*.sql) is loaded.
 
-Library          DatabaseLibrary
 Library          OperatingSystem
+Library          DatabaseLibrary
 
 
 *** Variables ***
-${DB_HOST}          %{DB_HOST=localhost}
-${DB_PORT}          %{DB_PORT={{DB_PORT}}}
+${DB_HOST}         %{DB_HOST=localhost}
+${DB_PORT}         %{DB_PORT={{DB_PORT}}}
 # Local test database only.
-${DB_NAME}          {{DB_NAME}}
-${DB_USER}          {{DB_USER}}
-${DB_PASSWORD}      {{DB_PASSWORD}}
-${TESTDATA_DIR}     ${CURDIR}/../../testdata
+${DB_NAME}         {{DB_NAME}}
+${DB_USER}         {{DB_USER}}
+${DB_PASSWORD}     {{DB_PASSWORD}}
+${TESTDATA_DIR}    ${CURDIR}/../../testdata
 
 
 *** Keywords ***
 Connect To Test Database
+    [Documentation]    Connects to the database of the running landscape.
     Connect To Database    psycopg2    db_name=${DB_NAME}    db_user=${DB_USER}
     ...    db_password=${DB_PASSWORD}    db_host=${DB_HOST}    db_port=${DB_PORT}
 
 Disconnect From Test Database
+    [Documentation]    Closes every database connection.
     Disconnect From All Databases
 
 Reset Database
