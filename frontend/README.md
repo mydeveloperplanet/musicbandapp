@@ -7,6 +7,14 @@ pnpm install
 # or: yarn/npm/bun install
 ```
 
+## Generate the API client
+
+`src/generated/` is not in git. Generate it from `api/openapi.yaml` before running `yarn dev` or `yarn typecheck` (from the repository root):
+
+```bash
+./mvnw -pl frontend generate-sources
+```
+
 ### Start the app in development mode (HMR, error reporting, etc.)
 
 ```bash
