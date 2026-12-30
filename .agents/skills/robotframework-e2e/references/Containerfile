@@ -1,0 +1,39 @@
+# Self-contained Robot Framework + Browser library (Playwright) runner.
+# Always built on the latest minimal base with the latest security updates.
+FROM registry.access.redhat.com/ubi10/ubi-minimal:latest
+
+# `rfbrowser init` only downloads the browser binaries. On RHEL/UBI the system libraries of the
+# browser must be installed explicitly (Playwright's install-deps supports Debian/Ubuntu only).
+# Without them the browser exits with code 127 at launch.
+RUN microdnf update -y && \
+    microdnf install --setopt=install_weak_deps=0 --setopt=tsflags=nodocs -y \
+        python3 python3-pip nodejs npm \
+        nss nspr atk at-spi2-atk at-spi2-core cups-libs libdrm libxkbcommon \
+        libX11 libXcomposite libXdamage libXext libXfixes libXrandr libxcb \
+        mesa-libgbm pango cairo alsa-lib expat glib2 && \
+    microdnf clean all && \
+    rm -rf /var/cache/yum
+
+WORKDIR /opt/app-root/src
+
+# npm is only needed by `rfbrowser init`; remove it so its node_modules do not ship.
+COPY requirements.txt .
+RUN pip3 install --no-cache-dir -r requirements.txt && \
+    rfbrowser init chromium && \
+    microdnf remove -y npm && \
+    microdnf clean all
+
+COPY tests/ ./tests/
+COPY testdata/ ./testdata/
+COPY entrypoint.sh ./entrypoint.sh
+
+# Arbitrary non-root uid in the root group, so any runtime uid can read the tests, the test data
+# and the provisioned browsers.
+RUN chgrp -R 0 /opt/app-root && \
+    chmod -R g=u /opt/app-root && \
+    chmod +x /opt/app-root/src/entrypoint.sh
+
+USER 1001
+
+# Accepts robot options: --suite, --test, --include, --exclude, --dryrun, ...
+ENTRYPOINT ["/opt/app-root/src/entrypoint.sh"]

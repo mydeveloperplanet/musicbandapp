@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>{{GROUP_ID}}</groupId>
+    <artifactId>{{PARENT_ARTIFACT_ID}}</artifactId>
+    <version>{{VERSION}}</version>
+  </parent>
+
+  <artifactId>e2e-test</artifactId>
+  <packaging>pom</packaging>
+
+  <name>{{APP_NAME}} e2e-test</name>
+  <description>Robot Framework end-to-end test runner image</description>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>io.fabric8</groupId>
+        <artifactId>docker-maven-plugin</artifactId>
+        <configuration>
+          <images>
+            <image>
+              <name>{{APP_IMAGE}}-e2e</name>
+              <build>
+                <contextDir>${project.basedir}</contextDir>
+                <dockerFile>Containerfile</dockerFile>
+                <buildx>
+                  <platforms>
+                    <platform>linux/amd64</platform>
+                  </platforms>
+                </buildx>
+                <tags>
+                  <tag>${project.version}</tag>
+                  <tag>latest</tag>
+                </tags>
+              </build>
+            </image>
+          </images>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+
+</project>
