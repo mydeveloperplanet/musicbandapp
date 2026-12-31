@@ -27,7 +27,7 @@
 | SRS.UC04_005 | Functional suitability | STD.T06 | STD.T06-TC09, STD.T06-TC11 |
 | SRS.UC04_006 | Functional suitability | STD.T06 | STD.T06-TC10 |
 | SRS.UC04_007 | Functional suitability | STD.T06 | STD.T06-TC05, STD.T06-TC09 |
-| SRS.ID_001 | Functional suitability | STD.T06 | STD.T06-TC12 |
+| SRS.ID_001 | Functional suitability | STD.T06 | STD.T06-TC12, STD.T06-TC13 |
 | SRS.PR_001 | Performance efficiency | STD.T05 | STD.T05-TC06 |
 | SRS.EN_001 | Compatibility | STD.T08 | STD.T08-TC02 |
 | SRS.EI_001 | Interaction capability | STD.T01 | STD.T01-TC01 |

@@ -5,8 +5,8 @@
 | Document | STD-MBA |
 | Standard | J-STD-016-1995, Software Test Description |
 | Status | Draft |
-| Version | 0.2 |
-| Date | 2026-12-29 |
+| Version | 0.3 |
+| Date | 2026-12-30 |
 | Based on | SRS-MBA version 0.4 |
 
 ## Table of contents
@@ -42,5 +42,6 @@
 
 | Version | Date | Status | Summary |
 |---|---|---|---|
+| 0.3 | 2026-12-30 | Draft | Test cases made independent: data set per test case, DS-2 added; T02, T03, T04 (TC08 edits Treasure), T05 (TC03) and T06 expected results based on the starting data set; T06-TC12 split into reload (TC12) and restart (TC13) |
 | 0.2 | 2026-12-29 | Draft | Based on SRS 0.4 (PR_001 now via Use Case Test); test preparations (data set based on the band's set list), tests T01–T09 and traceability added |
 | 0.1 | 2026-12-29 | Draft | Test analysis |

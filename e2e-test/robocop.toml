@@ -1,0 +1,46 @@
+# Robocop lint and format rules for the end-to-end suites.
+# Pinned with robotframework-robocop in requirements.txt. Every finding fails the run.
+
+[tool.robocop]
+# The tests folder in the runner image is read-only.
+cache = false
+
+[tool.robocop.lint]
+threshold = "I"
+extend-select = [
+    "sleep-keyword-used",
+    "not-allowed-keyword",
+    "unused-keyword",
+    "keyword-not-found",
+    "ambiguous-keyword-name",
+    "unused-resource-import",
+    "unused-library-import",
+    "unresolved-resource-import",
+    "unresolved-library-import",
+    "circular-import",
+    "non-builtin-imports-not-sorted",
+    "resources-imports-not-sorted",
+    "duplicated-variable-in-project",
+    "commented-out-code",
+    "cyclomatic-complexity-keyword",
+    "cyclomatic-complexity-test-case",
+    "cognitive-complexity-keyword",
+    "cognitive-complexity-test-case",
+    "invalid-argument-count",
+    "variable-in-documentation",
+]
+# The test name is the STD case ID and title; the suite documentation holds the objective.
+ignore = ["missing-doc-test-case"]
+configure = [
+    "line-too-long.line_length=120",
+    "too-long-test-case.max_len=60",
+    "too-many-calls-in-test-case.max_calls=30",
+    "too-many-calls-in-keyword.max_calls=15",
+    "not-allowed-keyword.keywords=pause_execution,debug,log_to_console",
+    # STD case IDs (STD.T01-TC01) start the test names.
+    "not-allowed-char-in-name.pattern=[?]",
+]
+
+[tool.robocop.format]
+# STD IDs are tags; keep their case.
+configure = ["NormalizeTags.normalize_case=False"]

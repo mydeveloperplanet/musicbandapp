@@ -43,6 +43,7 @@ function lengthError(value: string): string {
     required: t('validation.lengthRequired'),
     format: t('validation.lengthFormat'),
     positive: t('validation.lengthPositive'),
+    range: t('validation.lengthMax'),
   }[result.error];
 }
 

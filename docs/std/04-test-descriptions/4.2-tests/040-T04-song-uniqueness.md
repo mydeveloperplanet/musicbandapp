@@ -42,7 +42,8 @@ Case difference and surrounding spaces are both used as values making A or B tru
 
 #### Prerequisites
 
-System started with DS-1 (3.3) without S5 (I Will Survive by The Hermes House Band); TC03 adds it. Test cases are executed in order.
+System started. TC01–TC04 start from DS-2 (3.3, DS-1 without S5); TC05–TC08 start from DS-1.
+Test cases are independent of each other.
 
 #### Test cases
 
@@ -92,7 +93,7 @@ System started with DS-1 (3.3) without S5 (I Will Survive by The Hermes House Ba
 
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
-| 1 | Edit Locked out of Heaven (Bruno Mars): keep artist Bruno Mars (also the artist of Treasure and Uptown Funk) and title, set length 3:55, save. | Save confirmed; Locked out of Heaven shows 3:55. | SRS.UC03_004 |
+| 1 | Edit Treasure (Bruno Mars): keep artist Bruno Mars (also the artist of Uptown Funk) and title, set length 3:00, save. | Save confirmed; Treasure shows 3:00. | SRS.UC03_004 |
 
 #### Evaluation criteria
 

@@ -41,7 +41,8 @@ tested here because editing different songs in parallel is its most likely situa
 
 #### Prerequisites
 
-System started with DS-1 (3.3). Test cases are executed in order. TC06 needs two browsers (or
+System started. Every test case starts from DS-1 (3.3). Test cases are independent of each
+other. TC06 needs two browsers (or
 two devices), operated by two testers or by one tester alternating quickly.
 
 #### Test cases
@@ -66,7 +67,7 @@ two devices), operated by two testers or by one tester alternating quickly.
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
 | 1 | Edit le freak (Chic), deselect Toegift, save. | Save confirmed; le freak shows no labels. | SRS.UC03_002, SRS.UC03_006 |
-| 2 | Check I Will Survive (The Hermes House Band) and I Will Survive (Gloria Gaynor). | Both still show label Toegift. | SRS.UC03_002 |
+| 2 | Check I Will Survive (The Hermes House Band). | It still shows labels Disco, Toegift. | SRS.UC03_002 |
 
 ##### STD.T05-TC04 - Cancel after changing details
 

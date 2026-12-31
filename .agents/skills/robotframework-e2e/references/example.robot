@@ -20,8 +20,8 @@ Test Tags         STD.T01
 
 
 *** Test Cases ***
-STD.T01.01 Add a song with valid data
-    [Tags]    STD.T01.01
+STD.T01-TC01 Add a song with valid data
+    [Tags]    STD.T01-TC01
     # 1. The user opens the form to add a song.
     Open Add Song Form
     # 2. The user enters a valid artist, title and length and saves.
@@ -32,8 +32,8 @@ STD.T01.01 Add a song with valid data
     Reload
     Song Should Be Listed    Artist A    Title A
 
-STD.T01.02 Title longer than the maximum is rejected
-    [Tags]    STD.T01.02
+STD.T01-TC02 Title longer than the maximum is rejected
+    [Tags]    STD.T01-TC02
     # 1. The user enters a title of <MAX_TITLE>+1 characters and saves.
     Open Add Song Form
     ${title}=    Evaluate    'A' * (${MAX_TITLE} + 1)
@@ -42,6 +42,6 @@ STD.T01.02 Title longer than the maximum is rejected
     # 2. The system rejects the song and shows a validation message.
     Field Error Should Be    title    ${MSG_TITLE_TOO_LONG}
 
-STD.T01.03 Add a song on a phone
-    [Tags]    STD.T01.03
+STD.T01-TC03 Add a song on a phone
+    [Tags]    STD.T01-TC03
     Manual Test    Requires a physical phone on the same network as the server.

@@ -15,6 +15,7 @@
     <module>backend</module>
     <module>frontend</module>
     <module>docker</module>
+    <module>e2e-test</module>
   </modules>
 
   <build>

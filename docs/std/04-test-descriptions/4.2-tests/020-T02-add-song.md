@@ -37,8 +37,8 @@ which demonstrates SRS.SP_001. Validation and uniqueness are tested in STD.T03 a
 
 #### Prerequisites
 
-System started with DS-1 (3.3). Browser without stored cookies or sessions. Test cases are
-executed in order.
+System started. Every test case starts from DS-1 (3.3) in a browser without stored cookies or
+sessions. Test cases are independent of each other.
 
 #### Test cases
 
@@ -68,15 +68,15 @@ executed in order.
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
 | 1 | Choose to add a song, enter Irene Cara / Fame / 3:30. | Values are in the form. | – |
-| 2 | Cancel. | Song list is shown; Fame is not in it; 8 songs in total. | SRS.UC01_005 |
+| 2 | Cancel. | Song list is shown; Fame is not in it; 5 songs in total. | SRS.UC01_005 |
 
 ##### STD.T02-TC05 - Cancel after selecting labels
 
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
 | 1 | Choose to add a song, enter Irene Cara / Fame / 3:30, select Toegift. | Values and label are in the form. | – |
-| 2 | Cancel. | Song list is shown; Fame is not in it; 8 songs in total. | SRS.UC01_005 |
-| 3 | Reload the page. | Still 8 songs; Fame is absent. | SRS.UC01_005 |
+| 2 | Cancel. | Song list is shown; Fame is not in it; 5 songs in total. | SRS.UC01_005 |
+| 3 | Reload the page. | Still 5 songs; Fame is absent. | SRS.UC01_005 |
 
 #### Evaluation criteria
 

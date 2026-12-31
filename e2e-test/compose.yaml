@@ -1,0 +1,48 @@
+# Landscape the end-to-end tests run against: the application and its PostgreSQL database.
+# Derived from docker/compose.yaml; keep the shared settings equal.
+#
+# Started by run-e2e-tests.sh, which sets APP_IMAGE; not meant to be started by hand.
+name: musicbandapp-e2e
+services:
+  app:
+    container_name: musicbandapp-e2e-app
+    image: ${APP_IMAGE:?set APP_IMAGE - use run-e2e-tests.sh}
+    pull_policy: never
+    ports:
+      - "8088:8080"
+      # Actuator (health), used as readiness gate.
+      - "8090:8090"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/musicbandapp
+      # Local test data only.
+      SPRING_DATASOURCE_USERNAME: musicbandapp
+      SPRING_DATASOURCE_PASSWORD: musicbandapp
+    depends_on:
+      db:
+        condition: service_healthy
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: "curl -sf http://localhost:8090/actuator/health | grep UP || exit 1"
+      interval: 3s
+      timeout: 5s
+      retries: 40
+      start_period: 30s
+
+  db:
+    container_name: musicbandapp-e2e-db
+    image: postgres:18-alpine
+    ports:
+      # Published so the runner can reset the database and load the data set of each test.
+      - "55432:5432"
+    environment:
+      POSTGRES_DB: musicbandapp
+      POSTGRES_USER: musicbandapp
+      POSTGRES_PASSWORD: musicbandapp
+    # No volume: every run starts from an empty database.
+    healthcheck:
+      test: "pg_isready -U musicbandapp -d musicbandapp"
+      interval: 3s
+      timeout: 5s
+      retries: 20
+      start_period: 10s

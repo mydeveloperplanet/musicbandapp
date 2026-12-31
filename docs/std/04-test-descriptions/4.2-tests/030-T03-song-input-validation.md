@@ -54,11 +54,12 @@ produced by deleting it through the REST API while the form is open.
 
 #### Prerequisites
 
-System started with DS-1 (3.3). Placeholder values looked up in the OpenAPI specification (3.2).
+System started. Every test case starts from DS-1 (3.3). Test cases are independent of each
+other. Placeholder values looked up in the OpenAPI specification (3.2).
 
 "Rejected" below means: the system shows which field is invalid, no song is stored or changed,
-and after cancelling the song list still shows the songs of DS-1 unchanged (plus the song of
-TC01 and TC02).
+and after cancelling the song list still shows the songs of DS-1 unchanged (plus the song the
+test case itself stored in an earlier step, if any).
 
 #### Test cases
 

@@ -18,6 +18,9 @@
 - [ ] Every test starts with a "Test analysis" section (requirements, basis, technique, coverage, test situations, logical test cases).
 - [ ] Requirements are combined according to `grouping-rules.md`; no unjustified single-requirement tests.
 - [ ] Every requirement is covered by at least one test case; every test situation by at least one test case.
+- [ ] Every test case names its starting data set and is independent of other test cases (no order dependency).
+- [ ] Every expected result can be derived from the case's own data set and steps only.
+- [ ] No test case mixes automatable steps with manual or infrastructure steps.
 - [ ] Fault-path test cases contain one invalid situation each.
 - [ ] Concrete test data and expected results in every step; Req ID per step where relevant.
 - [ ] One checklist test, last, containing all Inspection requirements with tick boxes.

@@ -8,7 +8,7 @@ const { t } = useI18n();
   <q-layout view="hHh lpr fff">
     <q-header bordered class="bg-white text-dark">
       <q-toolbar class="app-container">
-        <q-toolbar-title class="text-weight-medium">{{ t('app.title') }}</q-toolbar-title>
+        <q-toolbar-title class="text-weight-medium" data-testid="app-title">{{ t('app.title') }}</q-toolbar-title>
         <q-tabs no-caps shrink inline-label active-color="primary" indicator-color="primary">
           <q-route-tab
             :to="{ name: 'songs' }"

@@ -22,7 +22,7 @@ apart from Docker and Maven.
 
 ## Principles
 
-- **Local images only.** The user builds every image (`mvn clean package docker:build`). The run
+- **Local images only.** The user builds every image (`mvn clean package io.fabric8:docker-maven-plugin:build`). The run
   script never builds, pulls or pushes images. It only checks that they exist and stops with a clear
   message when one is missing.
 - **The STD is the authority.** Each STD test becomes one suite, and each STD case becomes one Robot
@@ -137,14 +137,19 @@ For every data set the STD defines (for example `DS-0`, `DS-1`), create
 
 ### 4. Suites
 
-One file per STD test: `e2e-test/tests/STD/<STD-ID>-<kebab-title>.robot`, following
-`references/example.robot`:
+One file per STD test: `e2e-test/tests/STD/<STD-ID>-<kebab-title>.robot`, with every `.` in
+the STD ID replaced by `-` (for example `STD.T01` → `STD-T01-view-repertoire.robot`). Robot
+Framework derives the suite name from the file name, and Robocop does not allow `.` in suite
+names. Follow `references/example.robot`:
 
 - `Documentation`: the STD ID and title, then the objective, then the test design technique and
   the covered requirements, as in the STD.
-- `Metadata    STD    <STD-ID>`.
+- `Metadata    STD    <STD-ID>` (the ID exactly as in the STD, with dots).
 - `Test Tags    <STD-ID>`. Each test also gets `[Tags]` with its own STD case ID.
-- The test name is the STD case ID followed by the case title.
+- The test name is the STD case ID followed by the case title. Copy the case ID exactly as the
+  STD writes it (for example `STD.T01-TC01 Empty repertoire`); do not invent another ID format.
+- An STD test without cases (for example a checklist test) becomes one Robot test named after the
+  STD test, without `[Tags]`: `Test Tags` already sets its ID, and a repeated tag is a lint finding.
 - `Test Setup    Start Test With Data Set    DS-<n>` (or per test, when cases use different data
   sets). This resets the database, loads the data set and opens a fresh browser context.
 - The body has one comment per STD step (`# 1. ...`) above the keywords that carry it out.
@@ -209,10 +214,17 @@ run before any browser starts, and there is no option to skip this check.
 Tell the user to build the images, then run the suite:
 
 ```shell
-mvn clean package docker:build          # in the project root: app image and runner image
-e2e-test/run-e2e-tests.sh               # all suites
+mvn clean package io.fabric8:docker-maven-plugin:build   # in the project root: app image and runner image
+e2e-test/run-e2e-tests.sh                                # all suites
 e2e-test/run-e2e-tests.sh --include STD.T01
 ```
+
+- Use the full plugin coordinates in the project root: the root pom only has the plugin in
+  `pluginManagement`, so the `docker:` prefix does not resolve there.
+- After changing only the tests, rebuilding the runner image is enough:
+  `cd e2e-test && mvn clean package docker:build` (the prefix resolves inside the module).
+- Always build with `clean`. The fabric8 plugin expands the build context into `target/docker/`
+  without emptying it, so renamed or deleted suites would otherwise stay in the image.
 
 Run the suite yourself when Docker is available, and fix the tests until they pass. The run lints
 first, so lint findings appear before any test result. A test that

@@ -63,6 +63,7 @@ export default {
     lengthRequired: 'Length is required',
     lengthFormat: 'Length must be in format m:ss',
     lengthPositive: 'Length must be more than 0:00',
+    lengthMax: 'Length must be at most 59:59',
     labelRequired: 'Label name is required',
     max255: 'Maximum 255 characters',
     max30: 'Maximum 30 characters',

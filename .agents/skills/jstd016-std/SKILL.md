@@ -90,9 +90,17 @@ analysis exists):
       (SRS IDs/sections), technique and coverage type, the derived test situations (e.g. MC/DC
       table, equivalence classes with boundary values, path combinations, CRUD sequence) and how
       the logical test cases cover them.
-   2. **Prerequisites / initial situation** – state of system and data needed.
+   2. **Prerequisites / initial situation** – the data set (clause 3.3) and system state **per
+      test case**. Every test case must be executable on its own: it starts from a named data set
+      and never depends on the result or order of another test case. If a case needs data created
+      by an earlier case, define a separate data set for that starting state, or let the case
+      create the data in its own steps. Never write "test cases are executed in order".
    3. **Test cases** – physical test cases; each a step table
-      `| Step | Action | Expected result | Req ID |`. Concrete test data values.
+      `| Step | Action | Expected result | Req ID |`. Concrete test data values. Expected results
+      follow only from the case's own starting data set and its own steps. Do not mix
+      automatable steps (UI/API) with manual steps (infrastructure actions such as stopping or
+      restarting services, physical devices, human judgement) in one test case; split them into
+      separate cases so the automatable part can be automated.
    4. **Evaluation criteria** – pass/fail rule.
 3. All Inspection requirements go into **one** separate checklist test
    (`templates/4.2-inspection-checklist.md`), always the last test. It has the short test

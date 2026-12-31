@@ -30,8 +30,18 @@ dependency, so the suite needs nothing on the host apart from Docker and Maven.
 Both the application image and the runner image are built locally, in the project root:
 
 ```shell
-mvn clean package docker:build
+mvn clean package io.fabric8:docker-maven-plugin:build
 ```
+
+The full plugin coordinates are needed in the project root, where the plugin is only in
+`pluginManagement`. After changing only the tests, rebuild just the runner image:
+
+```shell
+cd e2e-test && mvn clean package docker:build
+```
+
+Always build with `clean`: the plugin expands the build context into `target/docker/` without
+emptying it, so renamed or deleted suites would otherwise stay in the image.
 
 ## Run the suite
 

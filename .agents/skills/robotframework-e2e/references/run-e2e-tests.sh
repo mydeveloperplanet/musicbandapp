@@ -5,7 +5,7 @@ set -euo pipefail
 #   * the application image  ({{APP_IMAGE}}:${APP_TAG})
 #   * the runner image       ({{APP_IMAGE}}-e2e:${E2E_TAG})
 # Build both first, in the project root:
-#   mvn clean package docker:build
+#   mvn clean package io.fabric8:docker-maven-plugin:build
 #
 # Optional environment variables:
 #   APP_TAG   tag of the application image (default: latest)
@@ -57,7 +57,7 @@ echo "==> Preflight..."
 for image in "${APP_IMAGE}" "${runner_image}"; do
   if ! docker image inspect "${image}" >/dev/null 2>&1; then
     echo "Error: ${image} is not in the local Docker image store." >&2
-    echo "       Build it first with 'mvn clean package docker:build' in the project root." >&2
+    echo "       Build it first with 'mvn clean package io.fabric8:docker-maven-plugin:build' in the project root." >&2
     exit 1
   fi
 done

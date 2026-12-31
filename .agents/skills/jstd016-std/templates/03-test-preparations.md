@@ -13,4 +13,5 @@
 
 ## 3.3 Other pre-test preparations
 
-<Test data sets referenced by the tests (e.g. DS-01 empty repertoire, DS-02 standard repertoire).>
+<Test data sets referenced by the tests (e.g. DS-0 empty repertoire, DS-1 standard repertoire).
+Each data set describes a complete starting state; a test case starts from exactly one data set.>

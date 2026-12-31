@@ -13,7 +13,7 @@ describe('parseLength', () => {
     expect(parseLength(input)).toEqual({ ok: true, seconds });
   });
 
-  it.each(['3', '3:6', '3:60', 'abc', '-1:30', '3.45', '60:00', '100:00', '3:045'])(
+  it.each(['3', '3:6', '3:60', 'abc', '-1:30', '3.45', '100:00', '3:045'])(
     'rejects %s as wrong format',
     (input) => {
       expect(parseLength(input)).toEqual({ ok: false, error: 'format' });
@@ -22,6 +22,10 @@ describe('parseLength', () => {
 
   it('rejects 0:00 as not positive', () => {
     expect(parseLength('0:00')).toEqual({ ok: false, error: 'positive' });
+  });
+
+  it.each(['60:00', '99:59'])('rejects %s as out of range', (input) => {
+    expect(parseLength(input)).toEqual({ ok: false, error: 'range' });
   });
 
   it.each(['', '   '])('rejects %j as required', (input) => {

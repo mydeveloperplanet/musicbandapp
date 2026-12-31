@@ -10,7 +10,7 @@
 
 The label is followed through its life cycle: created, read in the label list and on songs,
 updated (renamed) and deleted; finally all data is read again after a reload and a restart
-(SRS.ID_001). The uniqueness rule is tested with MC/DC: N = name equal to that of a label after
+(SRS.ID_001), split into a reload case and a restart case so the reload case can be automated. The uniqueness rule is tested with MC/DC: N = name equal to that of a label after
 trimming and ignoring case, O = that label is another label than the one being renamed (always 1
 when creating); reject = N AND O. Deletion is tested with a decision table on confirmed × in use.
 
@@ -31,7 +31,8 @@ when creating); reject = N AND O. Deletion is tested with a decision table on co
 | TS11 | Delete: not confirmed, in use → unchanged | SRS.UC04_006, SRS.UC04_007 |
 | TS12 | Delete: confirmed, in use → refused | SRS.UC04_006 |
 | TS13 | Delete: confirmed, not in use → deleted (D) | SRS.UC04_005 |
-| TS14 | All data still present after reload and restart | SRS.ID_001 |
+| TS14 | All data still present after a page reload | SRS.ID_001 |
+| TS15 | All data still present after a restart of the system | SRS.ID_001 |
 
 <u>Logical test cases:</u>
 
@@ -49,10 +50,11 @@ when creating); reject = N AND O. Deletion is tested with a decision table on co
 | STD.T06-TC10 | TS12 |
 | STD.T06-TC11 | TS13 |
 | STD.T06-TC12 | TS14 |
+| STD.T06-TC13 | TS15 |
 
 #### Prerequisites
 
-System started with DS-1 (3.3). Test cases are executed in order.
+System started. Every test case starts from DS-1 (3.3). Test cases are independent of each other.
 
 #### Test cases
 
@@ -73,13 +75,13 @@ System started with DS-1 (3.3). Test cases are executed in order.
 
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
-| 1 | Create label FUNK, save. | System shows that the label already exists; list unchanged (5 labels). | SRS.UC04_003 |
+| 1 | Create label FUNK, save. | System shows that the label already exists; list unchanged (4 labels). | SRS.UC04_003 |
 
 ##### STD.T06-TC04 - Create duplicate, surrounding spaces
 
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
-| 1 | Create label `"  Disco "`, save. | System shows that the label already exists; list unchanged (5 labels). | SRS.UC04_003 |
+| 1 | Create label `"  Disco "`, save. | System shows that the label already exists; list unchanged (4 labels). | SRS.UC04_003 |
 
 ##### STD.T06-TC05 - Cancel create and rename
 
@@ -92,20 +94,20 @@ System started with DS-1 (3.3). Test cases are executed in order.
 
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
-| 1 | Rename funk to Funk, save. | List: Disco, Funk, Medley, Nederlandstalig, Toegift. | SRS.UC04_003, SRS.UC04_004 |
+| 1 | Rename funk to Funk, save. | List: Disco, Funk, Medley, Toegift. | SRS.UC04_003, SRS.UC04_004 |
 | 2 | Open the song list. | Uptown Funk shows Disco, Funk. | SRS.UC04_004 |
 
 ##### STD.T06-TC07 - Rename to name of another label
 
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
-| 1 | Rename Toegift to `" funk"`, save. | System shows that the label already exists; Toegift and Funk both unchanged. | SRS.UC04_003 |
+| 1 | Rename Toegift to `" FUNK"`, save. | System shows that the label already exists; Toegift and funk both unchanged. | SRS.UC04_003 |
 
 ##### STD.T06-TC08 - Rename applies to all songs
 
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
-| 1 | Rename Toegift to Encore, save. | List: Disco, Encore, Funk, Medley, Nederlandstalig. | SRS.UC04_004 |
+| 1 | Rename Toegift to Encore, save. | List: Disco, Encore, funk, Medley. | SRS.UC04_004 |
 | 2 | Open the song list. | le freak: Encore. I Will Survive (The Hermes House Band): Disco, Encore. No song shows Toegift. | SRS.UC04_004 |
 
 ##### STD.T06-TC09 - Deletion not confirmed
@@ -127,16 +129,23 @@ System started with DS-1 (3.3). Test cases are executed in order.
 
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
-| 1 | Choose to delete Medley, confirm. | List: Disco, Encore, Funk, Nederlandstalig. | SRS.UC04_005 |
+| 1 | Choose to delete Medley, confirm. | List: Disco, funk, Toegift. | SRS.UC04_005 |
 | 2 | Choose to add a song. | Medley is not offered. Cancel. | SRS.UC04_005 |
 
-##### STD.T06-TC12 - Persistence after reload and restart
+##### STD.T06-TC12 - Persistence after reload
 
 | Step | Action | Expected result | Req ID |
 |---|---|---|---|
-| 1 | Reload the browser page; open labels and song list. | Labels: Disco, Encore, Funk, Nederlandstalig. Songs as in DS-1 with Toegift replaced by Encore and funk by Funk, plus Dansen op de vulkaan (De Dijk) with Nederlandstalig. | SRS.ID_001 |
+| 1 | Create label Nederlandstalig, rename funk to Funk, delete Medley (confirm). | List: Disco, Funk, Nederlandstalig, Toegift. | – |
+| 2 | Reload the browser page; open labels and song list. | Labels: Disco, Funk, Nederlandstalig, Toegift. Songs as in DS-1 with funk replaced by Funk. | SRS.ID_001 |
+
+##### STD.T06-TC13 - Persistence after restart
+
+| Step | Action | Expected result | Req ID |
+|---|---|---|---|
+| 1 | Create label Nederlandstalig, rename funk to Funk, delete Medley (confirm). | List: Disco, Funk, Nederlandstalig, Toegift. | – |
 | 2 | Run `docker compose down` followed by `docker compose up -d` (volumes kept). | System is available again. | – |
-| 3 | Open labels and song list. | Same labels and songs as in step 1. | SRS.ID_001 |
+| 3 | Open labels and song list. | Labels: Disco, Funk, Nederlandstalig, Toegift. Songs as in DS-1 with funk replaced by Funk. | SRS.ID_001 |
 
 #### Evaluation criteria
 

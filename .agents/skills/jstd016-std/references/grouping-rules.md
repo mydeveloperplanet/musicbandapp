@@ -9,8 +9,9 @@ Combine requirements into one test when (TMap test script criteria):
 2. They use the same initial situation (same data set, same system state).
 3. They need the same time-consuming preparatory actions.
 4. They concern the same special situation (e.g. all error handling of the REST interface).
-5. There is a time dependency: one test case needs the result of another (create → update → delete:
-   a Data Cycle Test naturally combines persistence, update and delete requirements).
+5. There is a time dependency within a flow (create → update → delete: a Data Cycle Test naturally
+   combines persistence, update and delete requirements). The dependency lives inside the steps of
+   one test case, or is captured in a data set; never let one test case depend on another.
 6. They use the same technique on the same test object (all syntactic field checks of one screen).
 
 Keep separate when:
@@ -24,5 +25,8 @@ Keep separate when:
 Fixed rule: all requirements with test method Inspection go into the single checklist test (last
 test). A requirement with Inspection plus another method appears in the checklist test **and** in
 a functional test.
+
+Grouping test cases into one test does **not** make them sequential: every test case starts from
+its own data set (see SKILL.md, Prerequisites).
 
 Every requirement must be covered by at least one test case in at least one test.

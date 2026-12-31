@@ -61,3 +61,10 @@ DS-1 contains lower- and upper-case titles and labels, two songs with the same t
 the same artist, a song without labels, a song with several labels, labels used by one or more songs and an unused label.
 Songs are taken from the band's set list; lengths are example values. Expected song list order:
 S4, S5, S3, S1, S2.
+
+### DS-2 Repertoire without duplicate title
+
+DS-1 without S5 (I Will Survive by The Hermes House Band). All labels of DS-1 remain, so Toegift
+is used by S3 only. Expected song list order: S4, S3, S1, S2.
+
+Every test case starts from exactly one data set; test cases do not depend on each other.
