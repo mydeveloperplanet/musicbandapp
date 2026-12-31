@@ -69,8 +69,7 @@ STD.T03-TC05 Title empty
     # 1. Add a song with artist Donna Summer, title empty, length 3:20, save.
     Add Invalid Song    Donna Summer    ${EMPTY}    3:20
     Field Error Should Be    title    ${MSG_TITLE_REQUIRED}
-    Cancel Song Form
-    Repertoire Should Be DS-1
+    Song Should Be Rejected    Donna Summer    ${EMPTY}
 
 STD.T03-TC06 Title too long
     [Tags]    STD.T03-TC06
@@ -129,9 +128,7 @@ STD.T03-TC12 Edit: artist cleared
     Fill Text    ${SONG_ARTIST_INPUT}    ${EMPTY}
     Save Song Form
     Field Error Should Be    artist    ${MSG_ARTIST_REQUIRED}
-    Cancel Song Form
-    Song Should Be Listed    Bruno Mars    Treasure    2:58
-    Repertoire Should Be DS-1
+    Song Edit Should Be Rejected
 
 STD.T03-TC13 Edit: length wrong format
     [Tags]    STD.T03-TC13
@@ -140,8 +137,7 @@ STD.T03-TC13 Edit: length wrong format
     Fill Text    ${SONG_LENGTH_INPUT}    ${BAD_LENGTH_FORMAT}
     Save Song Form
     Field Error Should Be    length    ${MSG_LENGTH_FORMAT}
-    Cancel Song Form
-    Song Should Be Listed    Bruno Mars    Treasure    2:58
+    Song Edit Should Be Rejected
 
 STD.T03-TC14 Edit: label deleted while editing
     [Tags]    STD.T03-TC14
@@ -159,8 +155,7 @@ STD.T03-TC14 Edit: label deleted while editing
     # 4. Save the song.
     Save Song Form
     Form Error Should Contain    ${MSG_LABEL_NOT_EXISTING}
-    Cancel Song Form
-    Song Should Be Listed    Bruno Mars    Treasure    2:58
+    Song Edit Should Be Rejected
     Song Labels Should Be    Bruno Mars    Treasure
 
 
@@ -179,6 +174,12 @@ Song Should Be Rejected
     Wait For Elements State    ${SONG_FORM}    visible
     Cancel Song Form
     Song Should Not Be Listed    ${artist}    ${title}
+    Repertoire Should Be DS-1
+
+Song Edit Should Be Rejected
+    [Documentation]    The form stays open, and after cancelling the song list shows DS-1 unchanged.
+    Wait For Elements State    ${SONG_FORM}    visible
+    Cancel Song Form
     Repertoire Should Be DS-1
 
 Repertoire Should Be DS-1
